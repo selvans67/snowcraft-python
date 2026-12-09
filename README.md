@@ -54,8 +54,6 @@ python snowcraft.py -c
 
 Feedback and contributions are more than welcome — ideas, bug reports, art, balance tweaks, adventure content, whatever makes the snow denser.
 
-If you open a PR or drop notes, say which version folder you touched (`python/v0.3` is current). Older version folders are left frozen on purpose.
-
 ## Disclaimer (again)
 
 Not affiliated with the original authors. Art and audio come from the original game for nostalgia and preservation-minded play. If you’re a rights holder and want this taken down or credited differently, reach out and we’ll sort it out like civilized snowballers.
