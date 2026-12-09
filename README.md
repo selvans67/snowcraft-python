@@ -1,5 +1,9 @@
 # Snowcraft (fan remake)
 
+Video:
+[![Gameplay video](https://img.youtube.com/vi/JMVKR-cRgq8/maxresdefault.jpg)](https://www.youtube.com/watch?v=JMVKR-cRgq8)
+
+Screenshots:
 ![Adventure mode](screenshots/Screenshot_2026-12-09_21-32-25.png)
 
 ![Classic / battle snowball fight](screenshots/Screenshot_2026-12-09_20-30-07.png)
