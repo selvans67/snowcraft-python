@@ -1,0 +1,3073 @@
+{
+  "labels": [
+    {
+      "frame": 40,
+      "name": "GreenWin"
+    },
+    {
+      "frame": 50,
+      "name": "Level 2"
+    },
+    {
+      "frame": 70,
+      "name": "Level 3"
+    },
+    {
+      "frame": 90,
+      "name": "Level 4"
+    },
+    {
+      "frame": 110,
+      "name": "Level 5"
+    },
+    {
+      "frame": 130,
+      "name": "Level 6"
+    }
+  ],
+  "score": {
+    "size": 141029,
+    "ver": -3,
+    "head_u32": [
+      141029,
+      4294967293,
+      12,
+      9609,
+      9610,
+      102565,
+      0,
+      40784,
+      42928,
+      42928,
+      42928,
+      42928,
+      42928,
+      42928,
+      42928,
+      42928
+    ],
+    "header": null
+  },
+  "palette0": [
+    [
+      255,
+      255,
+      255
+    ],
+    [
+      2,
+      146,
+      2
+    ],
+    [
+      254,
+      254,
+      255
+    ],
+    [
+      251,
+      253,
+      255
+    ],
+    [
+      252,
+      253,
+      254
+    ],
+    [
+      247,
+      251,
+      254
+    ],
+    [
+      249,
+      252,
+      255
+    ],
+    [
+      238,
+      242,
+      247
+    ]
+  ],
+  "cast": [
+    {
+      "slot": 0,
+      "member": 1,
+      "res": 445,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "shadow",
+      "strings": [
+        "shadow"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 446,
+          "tag": "BITD"
+        }
+      ],
+      "width": 36,
+      "height": 21,
+      "pitch": 36,
+      "bpp": 8,
+      "regX": 6,
+      "regY": 17,
+      "clut": 80,
+      "top": 288,
+      "left": 216,
+      "file": "001_shadow.png"
+    },
+    {
+      "slot": 1,
+      "member": 2,
+      "res": 494,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R Auto walk_1",
+      "strings": [
+        "R Auto walk_1"
+      ],
+      "info_len": 61,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 495,
+          "tag": "BITD"
+        }
+      ],
+      "width": 25,
+      "height": 34,
+      "pitch": 26,
+      "bpp": 8,
+      "regX": 15,
+      "regY": 28,
+      "clut": 80,
+      "top": 33,
+      "left": 34,
+      "file": "002_R_Auto_walk_1.png"
+    },
+    {
+      "slot": 2,
+      "member": 3,
+      "res": 470,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R Auto walk_2",
+      "strings": [
+        "R Auto walk_2"
+      ],
+      "info_len": 61,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 441,
+          "tag": "BITD"
+        }
+      ],
+      "width": 31,
+      "height": 35,
+      "pitch": 32,
+      "bpp": 8,
+      "regX": 19,
+      "regY": 28,
+      "clut": 80,
+      "top": 33,
+      "left": 30,
+      "file": "003_R_Auto_walk_2.png"
+    },
+    {
+      "slot": 3,
+      "member": 4,
+      "res": 358,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R rest",
+      "strings": [
+        "R rest"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 67,
+          "tag": "BITD"
+        }
+      ],
+      "width": 24,
+      "height": 33,
+      "pitch": 24,
+      "bpp": 8,
+      "regX": 14,
+      "regY": 28,
+      "clut": 80,
+      "top": 245,
+      "left": 205,
+      "file": "004_R_rest.png"
+    },
+    {
+      "slot": 4,
+      "member": 5,
+      "res": 301,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R ready",
+      "strings": [
+        "R ready"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 369,
+          "tag": "BITD"
+        }
+      ],
+      "width": 26,
+      "height": 34,
+      "pitch": 26,
+      "bpp": 8,
+      "regX": 15,
+      "regY": 28,
+      "clut": 80,
+      "top": 515,
+      "left": 130,
+      "file": "005_R_ready.png"
+    },
+    {
+      "slot": 5,
+      "member": 6,
+      "res": 340,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R pop",
+      "strings": [
+        "R pop"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 11,
+          "tag": "BITD"
+        }
+      ],
+      "width": 63,
+      "height": 49,
+      "pitch": 64,
+      "bpp": 8,
+      "regX": 33,
+      "regY": 29,
+      "clut": 80,
+      "top": 268,
+      "left": 96,
+      "file": "006_R_pop.png"
+    },
+    {
+      "slot": 6,
+      "member": 7,
+      "res": 374,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R cock",
+      "strings": [
+        "R cock"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 371,
+          "tag": "BITD"
+        }
+      ],
+      "width": 63,
+      "height": 49,
+      "pitch": 64,
+      "bpp": 8,
+      "regX": 33,
+      "regY": 29,
+      "clut": 80,
+      "top": 515,
+      "left": 302,
+      "file": "007_R_cock.png"
+    },
+    {
+      "slot": 7,
+      "member": 8,
+      "res": 382,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R toss",
+      "strings": [
+        "R toss"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 342,
+          "tag": "BITD"
+        }
+      ],
+      "width": 63,
+      "height": 51,
+      "pitch": 64,
+      "bpp": 8,
+      "regX": 33,
+      "regY": 31,
+      "clut": 80,
+      "top": 513,
+      "left": 414,
+      "file": "008_R_toss.png"
+    },
+    {
+      "slot": 8,
+      "member": 9,
+      "res": 319,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R hit",
+      "strings": [
+        "R hit"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 339,
+          "tag": "BITD"
+        }
+      ],
+      "width": 46,
+      "height": 33,
+      "pitch": 46,
+      "bpp": 8,
+      "regX": 15,
+      "regY": 26,
+      "clut": 80,
+      "top": 270,
+      "left": 516,
+      "file": "009_R_hit.png"
+    },
+    {
+      "slot": 9,
+      "member": 10,
+      "res": 181,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R hit2",
+      "strings": [
+        "R hit2"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 35,
+          "tag": "BITD"
+        }
+      ],
+      "width": 46,
+      "height": 33,
+      "pitch": 46,
+      "bpp": 8,
+      "regX": 15,
+      "regY": 26,
+      "clut": 80,
+      "top": 270,
+      "left": 516,
+      "file": "010_R_hit2.png"
+    },
+    {
+      "slot": 10,
+      "member": 11,
+      "res": 419,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R daze1",
+      "strings": [
+        "R daze1"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 420,
+          "tag": "BITD"
+        }
+      ],
+      "width": 35,
+      "height": 43,
+      "pitch": 36,
+      "bpp": 8,
+      "regX": 21,
+      "regY": 37,
+      "clut": 80,
+      "top": 227,
+      "left": 324,
+      "file": "011_R_daze1.png"
+    },
+    {
+      "slot": 11,
+      "member": 12,
+      "res": 423,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R daze2",
+      "strings": [
+        "R daze2"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 427,
+          "tag": "BITD"
+        }
+      ],
+      "width": 36,
+      "height": 44,
+      "pitch": 36,
+      "bpp": 8,
+      "regX": 22,
+      "regY": 38,
+      "clut": 80,
+      "top": 220,
+      "left": 453,
+      "file": "012_R_daze2.png"
+    },
+    {
+      "slot": 12,
+      "member": 13,
+      "res": 431,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R daze3",
+      "strings": [
+        "R daze3"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 432,
+          "tag": "BITD"
+        }
+      ],
+      "width": 35,
+      "height": 40,
+      "pitch": 36,
+      "bpp": 8,
+      "regX": 21,
+      "regY": 34,
+      "clut": 80,
+      "top": 223,
+      "left": 511,
+      "file": "013_R_daze3.png"
+    },
+    {
+      "slot": 13,
+      "member": 14,
+      "res": 22,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R dead",
+      "strings": [
+        "R dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 253,
+          "tag": "BITD"
+        }
+      ],
+      "width": 71,
+      "height": 33,
+      "pitch": 72,
+      "bpp": 8,
+      "regX": -4,
+      "regY": -4,
+      "clut": 80,
+      "top": 211,
+      "left": 580,
+      "file": "014_R_dead.png"
+    },
+    {
+      "slot": 14,
+      "member": 15,
+      "res": 493,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R dead",
+      "strings": [
+        "R dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 89,
+          "tag": "BITD"
+        }
+      ],
+      "width": 68,
+      "height": 49,
+      "pitch": 68,
+      "bpp": 8,
+      "regX": -5,
+      "regY": 2,
+      "clut": 80,
+      "top": 517,
+      "left": 495,
+      "file": "015_R_dead.png"
+    },
+    {
+      "slot": 15,
+      "member": 16,
+      "res": 403,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "R dead",
+      "strings": [
+        "R dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 206,
+          "tag": "BITD"
+        }
+      ],
+      "width": 51,
+      "height": 53,
+      "pitch": 52,
+      "bpp": 8,
+      "regX": -3,
+      "regY": 15,
+      "clut": 80,
+      "top": 516,
+      "left": 592,
+      "file": "016_R_dead.png"
+    },
+    {
+      "slot": 16,
+      "member": 17,
+      "res": 472,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G yea",
+      "strings": [
+        "G yea"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 429,
+          "tag": "BITD"
+        }
+      ],
+      "width": 42,
+      "height": 35,
+      "pitch": 42,
+      "bpp": 8,
+      "regX": 22,
+      "regY": 26,
+      "clut": 80,
+      "top": 422,
+      "left": 304,
+      "file": "017_G_yea.png"
+    },
+    {
+      "slot": 17,
+      "member": 18,
+      "res": 372,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G yea",
+      "strings": [
+        "G yea"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 337,
+          "tag": "BITD"
+        }
+      ],
+      "width": 40,
+      "height": 37,
+      "pitch": 40,
+      "bpp": 8,
+      "regX": 20,
+      "regY": 29,
+      "clut": 80,
+      "top": 422,
+      "left": 306,
+      "file": "018_G_yea.png"
+    },
+    {
+      "slot": 18,
+      "member": 19,
+      "res": 444,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G yea",
+      "strings": [
+        "G yea"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 362,
+          "tag": "BITD"
+        }
+      ],
+      "width": 42,
+      "height": 37,
+      "pitch": 42,
+      "bpp": 8,
+      "regX": 22,
+      "regY": 29,
+      "clut": 80,
+      "top": 422,
+      "left": 304,
+      "file": "019_G_yea.png"
+    },
+    {
+      "slot": 19,
+      "member": 20,
+      "res": 518,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Walk H2",
+      "strings": [
+        "G Walk H2"
+      ],
+      "info_len": 57,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 435,
+          "tag": "BITD"
+        }
+      ],
+      "width": 30,
+      "height": 36,
+      "pitch": 30,
+      "bpp": 8,
+      "regX": 12,
+      "regY": 29,
+      "clut": 80,
+      "top": 34,
+      "left": 38,
+      "file": "020_G_Walk_H2.png"
+    },
+    {
+      "slot": 20,
+      "member": 21,
+      "res": 276,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Walk H1",
+      "strings": [
+        "G Walk H1"
+      ],
+      "info_len": 57,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 515,
+          "tag": "BITD"
+        }
+      ],
+      "width": 32,
+      "height": 36,
+      "pitch": 32,
+      "bpp": 8,
+      "regX": 13,
+      "regY": 29,
+      "clut": 80,
+      "top": 34,
+      "left": 37,
+      "file": "021_G_Walk_H1.png"
+    },
+    {
+      "slot": 21,
+      "member": 22,
+      "res": 392,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Walk V1",
+      "strings": [
+        "G Walk V1"
+      ],
+      "info_len": 57,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 379,
+          "tag": "BITD"
+        }
+      ],
+      "width": 30,
+      "height": 36,
+      "pitch": 30,
+      "bpp": 8,
+      "regX": 13,
+      "regY": 29,
+      "clut": 80,
+      "top": 35,
+      "left": 39,
+      "file": "022_G_Walk_V1.png"
+    },
+    {
+      "slot": 22,
+      "member": 23,
+      "res": 393,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Walk V2",
+      "strings": [
+        "G Walk V2"
+      ],
+      "info_len": 57,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 139,
+          "tag": "BITD"
+        }
+      ],
+      "width": 27,
+      "height": 34,
+      "pitch": 28,
+      "bpp": 8,
+      "regX": 11,
+      "regY": 28,
+      "clut": 80,
+      "top": 35,
+      "left": 41,
+      "file": "023_G_Walk_V2.png"
+    },
+    {
+      "slot": 23,
+      "member": 24,
+      "res": 375,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G ready",
+      "strings": [
+        "G ready"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 351,
+          "tag": "BITD"
+        }
+      ],
+      "width": 25,
+      "height": 36,
+      "pitch": 26,
+      "bpp": 8,
+      "regX": 11,
+      "regY": 29,
+      "clut": 80,
+      "top": 422,
+      "left": 137,
+      "file": "024_G_ready.png"
+    },
+    {
+      "slot": 24,
+      "member": 25,
+      "res": 360,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G windup",
+      "strings": [
+        "G windup"
+      ],
+      "info_len": 56,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 355,
+          "tag": "BITD"
+        }
+      ],
+      "width": 24,
+      "height": 31,
+      "pitch": 24,
+      "bpp": 8,
+      "regX": 7,
+      "regY": 23,
+      "clut": 80,
+      "top": 426,
+      "left": 219,
+      "file": "025_G_windup.png"
+    },
+    {
+      "slot": 25,
+      "member": 26,
+      "res": 361,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G cock",
+      "strings": [
+        "G cock"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 364,
+          "tag": "BITD"
+        }
+      ],
+      "width": 34,
+      "height": 35,
+      "pitch": 34,
+      "bpp": 8,
+      "regX": 22,
+      "regY": 26,
+      "clut": 80,
+      "top": 422,
+      "left": 304,
+      "file": "026_G_cock.png"
+    },
+    {
+      "slot": 26,
+      "member": 27,
+      "res": 246,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G toss",
+      "strings": [
+        "G toss"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 233,
+          "tag": "BITD"
+        }
+      ],
+      "width": 24,
+      "height": 34,
+      "pitch": 24,
+      "bpp": 8,
+      "regX": 8,
+      "regY": 26,
+      "clut": 80,
+      "top": 423,
+      "left": 425,
+      "file": "027_G_toss.png"
+    },
+    {
+      "slot": 27,
+      "member": 28,
+      "res": 44,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Hit",
+      "strings": [
+        "G Hit"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 49,
+          "tag": "BITD"
+        }
+      ],
+      "width": 25,
+      "height": 35,
+      "pitch": 26,
+      "bpp": 8,
+      "regX": 13,
+      "regY": 28,
+      "clut": 80,
+      "top": 175,
+      "left": 297,
+      "file": "028_G_Hit.png"
+    },
+    {
+      "slot": 28,
+      "member": 29,
+      "res": 425,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G Hit2",
+      "strings": [
+        "G Hit2"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 428,
+          "tag": "BITD"
+        }
+      ],
+      "width": 25,
+      "height": 35,
+      "pitch": 26,
+      "bpp": 8,
+      "regX": 13,
+      "regY": 28,
+      "clut": 80,
+      "top": 184,
+      "left": 296,
+      "file": "029_G_Hit2.png"
+    },
+    {
+      "slot": 29,
+      "member": 30,
+      "res": 38,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G ow",
+      "strings": [
+        "G ow"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 40,
+          "tag": "BITD"
+        }
+      ],
+      "width": 29,
+      "height": 35,
+      "pitch": 30,
+      "bpp": 8,
+      "regX": 12,
+      "regY": 28,
+      "clut": 80,
+      "top": 36,
+      "left": 40,
+      "file": "030_G_ow.png"
+    },
+    {
+      "slot": 30,
+      "member": 31,
+      "res": 254,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G recover",
+      "strings": [
+        "G recover"
+      ],
+      "info_len": 57,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 159,
+          "tag": "BITD"
+        }
+      ],
+      "width": 29,
+      "height": 35,
+      "pitch": 30,
+      "bpp": 8,
+      "regX": 12,
+      "regY": 28,
+      "clut": 80,
+      "top": 36,
+      "left": 40,
+      "file": "031_G_recover.png"
+    },
+    {
+      "slot": 31,
+      "member": 32,
+      "res": 229,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G down",
+      "strings": [
+        "G down"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 107,
+          "tag": "BITD"
+        }
+      ],
+      "width": 35,
+      "height": 34,
+      "pitch": 36,
+      "bpp": 8,
+      "regX": 33,
+      "regY": 29,
+      "clut": 80,
+      "top": 176,
+      "left": 501,
+      "file": "032_G_down.png"
+    },
+    {
+      "slot": 32,
+      "member": 33,
+      "res": 390,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G dead",
+      "strings": [
+        "G dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 389,
+          "tag": "BITD"
+        }
+      ],
+      "width": 66,
+      "height": 42,
+      "pitch": 66,
+      "bpp": 8,
+      "regX": 70,
+      "regY": 40,
+      "clut": 80,
+      "top": 431,
+      "left": 613,
+      "file": "033_G_dead.png"
+    },
+    {
+      "slot": 33,
+      "member": 34,
+      "res": 241,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G dead",
+      "strings": [
+        "G dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 128,
+          "tag": "BITD"
+        }
+      ],
+      "width": 54,
+      "height": 46,
+      "pitch": 54,
+      "bpp": 8,
+      "regX": 60,
+      "regY": 39,
+      "clut": 80,
+      "top": 181,
+      "left": 597,
+      "file": "034_G_dead.png"
+    },
+    {
+      "slot": 34,
+      "member": 35,
+      "res": 84,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G dead",
+      "strings": [
+        "G dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 93,
+          "tag": "BITD"
+        }
+      ],
+      "width": 69,
+      "height": 42,
+      "pitch": 70,
+      "bpp": 8,
+      "regX": 73,
+      "regY": 34,
+      "clut": 80,
+      "top": 184,
+      "left": 578,
+      "file": "035_G_dead.png"
+    },
+    {
+      "slot": 35,
+      "member": 36,
+      "res": 95,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "G dead",
+      "strings": [
+        "G dead"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 100,
+          "tag": "BITD"
+        }
+      ],
+      "width": 49,
+      "height": 38,
+      "pitch": 50,
+      "bpp": 8,
+      "regX": 56,
+      "regY": 36,
+      "clut": 80,
+      "top": 184,
+      "left": 598,
+      "file": "036_G_dead.png"
+    },
+    {
+      "slot": 36,
+      "member": 37,
+      "res": 98,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 0",
+      "strings": [
+        "power 0"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 99,
+          "tag": "BITD"
+        }
+      ],
+      "width": 4,
+      "height": 3,
+      "pitch": 4,
+      "bpp": 8,
+      "regX": -27,
+      "regY": -1,
+      "clut": 80,
+      "top": 199,
+      "left": 433,
+      "file": "037_power_0.png"
+    },
+    {
+      "slot": 37,
+      "member": 38,
+      "res": 101,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 1",
+      "strings": [
+        "power 1"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 105,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 9,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 5,
+      "clut": 80,
+      "top": 193,
+      "left": 433,
+      "file": "038_power_1.png"
+    },
+    {
+      "slot": 38,
+      "member": 39,
+      "res": 108,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 2",
+      "strings": [
+        "power 2"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 109,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 12,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 8,
+      "clut": 80,
+      "top": 190,
+      "left": 433,
+      "file": "039_power_2.png"
+    },
+    {
+      "slot": 39,
+      "member": 40,
+      "res": 113,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 3",
+      "strings": [
+        "power 3"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 114,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 15,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 11,
+      "clut": 80,
+      "top": 187,
+      "left": 433,
+      "file": "040_power_3.png"
+    },
+    {
+      "slot": 40,
+      "member": 41,
+      "res": 116,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 4",
+      "strings": [
+        "power 4"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 119,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 18,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 14,
+      "clut": 80,
+      "top": 184,
+      "left": 433,
+      "file": "041_power_4.png"
+    },
+    {
+      "slot": 41,
+      "member": 42,
+      "res": 121,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 5",
+      "strings": [
+        "power 5"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 122,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 21,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 17,
+      "clut": 80,
+      "top": 181,
+      "left": 433,
+      "file": "042_power_5.png"
+    },
+    {
+      "slot": 42,
+      "member": 43,
+      "res": 124,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 6",
+      "strings": [
+        "power 6"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 125,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 24,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 20,
+      "clut": 80,
+      "top": 178,
+      "left": 433,
+      "file": "043_power_6.png"
+    },
+    {
+      "slot": 43,
+      "member": 44,
+      "res": 110,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 7",
+      "strings": [
+        "power 7"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 148,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 27,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 23,
+      "clut": 80,
+      "top": 175,
+      "left": 433,
+      "file": "044_power_7.png"
+    },
+    {
+      "slot": 44,
+      "member": 45,
+      "res": 120,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "power 8",
+      "strings": [
+        "power 8"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 145,
+          "tag": "BITD"
+        }
+      ],
+      "width": 9,
+      "height": 30,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": -27,
+      "regY": 26,
+      "clut": 80,
+      "top": 172,
+      "left": 433,
+      "file": "045_power_8.png"
+    },
+    {
+      "slot": 45,
+      "member": 46,
+      "res": 69,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 0",
+      "strings": [
+        "sb 0"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 70,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "046_sb_0.png"
+    },
+    {
+      "slot": 46,
+      "member": 47,
+      "res": 484,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 1",
+      "strings": [
+        "sb 1"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 485,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "047_sb_1.png"
+    },
+    {
+      "slot": 47,
+      "member": 48,
+      "res": 74,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 2",
+      "strings": [
+        "sb 2"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 77,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "048_sb_2.png"
+    },
+    {
+      "slot": 48,
+      "member": 49,
+      "res": 79,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 3",
+      "strings": [
+        "sb 3"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 82,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "049_sb_3.png"
+    },
+    {
+      "slot": 49,
+      "member": 50,
+      "res": 86,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 4",
+      "strings": [
+        "sb 4"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 96,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "050_sb_4.png"
+    },
+    {
+      "slot": 50,
+      "member": 51,
+      "res": 102,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 5",
+      "strings": [
+        "sb 5"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 103,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "051_sb_5.png"
+    },
+    {
+      "slot": 51,
+      "member": 52,
+      "res": 126,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 6",
+      "strings": [
+        "sb 6"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 127,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "052_sb_6.png"
+    },
+    {
+      "slot": 52,
+      "member": 53,
+      "res": 141,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 7",
+      "strings": [
+        "sb 7"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 143,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "053_sb_7.png"
+    },
+    {
+      "slot": 53,
+      "member": 54,
+      "res": 154,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 8",
+      "strings": [
+        "sb 8"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 155,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "054_sb_8.png"
+    },
+    {
+      "slot": 54,
+      "member": 55,
+      "res": 162,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 9",
+      "strings": [
+        "sb 9"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 173,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "055_sb_9.png"
+    },
+    {
+      "slot": 55,
+      "member": 56,
+      "res": 180,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "sb 0",
+      "strings": [
+        "sb 0"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 184,
+          "tag": "BITD"
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pitch": 2,
+      "bpp": 8,
+      "regX": 1,
+      "regY": 4,
+      "clut": 80,
+      "top": 198,
+      "left": 405,
+      "file": "056_sb_0.png"
+    },
+    {
+      "slot": 56,
+      "member": 57,
+      "res": 189,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "snowball",
+      "strings": [
+        "snowball"
+      ],
+      "info_len": 56,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 191,
+          "tag": "BITD"
+        }
+      ],
+      "width": 11,
+      "height": 42,
+      "pitch": 12,
+      "bpp": 8,
+      "regX": 5,
+      "regY": 38,
+      "clut": 80,
+      "top": 212,
+      "left": 429,
+      "file": "057_snowball.png"
+    },
+    {
+      "slot": 57,
+      "member": 58,
+      "res": 94,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "drop",
+      "strings": [
+        "drop"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 55,
+          "tag": "BITD"
+        }
+      ],
+      "width": 11,
+      "height": 39,
+      "pitch": 12,
+      "bpp": 8,
+      "regX": 5,
+      "regY": 35,
+      "clut": 80,
+      "top": 215,
+      "left": 429,
+      "file": "058_drop.png"
+    },
+    {
+      "slot": 58,
+      "member": 59,
+      "res": 129,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "drop",
+      "strings": [
+        "drop"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 132,
+          "tag": "BITD"
+        }
+      ],
+      "width": 10,
+      "height": 34,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": 5,
+      "regY": 30,
+      "clut": 80,
+      "top": 220,
+      "left": 488,
+      "file": "059_drop.png"
+    },
+    {
+      "slot": 59,
+      "member": 60,
+      "res": 176,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "drop",
+      "strings": [
+        "drop"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 177,
+          "tag": "BITD"
+        }
+      ],
+      "width": 10,
+      "height": 27,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": 5,
+      "regY": 23,
+      "clut": 80,
+      "top": 227,
+      "left": 550,
+      "file": "060_drop.png"
+    },
+    {
+      "slot": 60,
+      "member": 61,
+      "res": 182,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "drop",
+      "strings": [
+        "drop"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 183,
+          "tag": "BITD"
+        }
+      ],
+      "width": 10,
+      "height": 18,
+      "pitch": 10,
+      "bpp": 8,
+      "regX": 5,
+      "regY": 14,
+      "clut": 80,
+      "top": 236,
+      "left": 608,
+      "file": "061_drop.png"
+    },
+    {
+      "slot": 61,
+      "member": 62,
+      "res": 136,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "splat",
+      "strings": [
+        "splat"
+      ],
+      "info_len": 53,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 137,
+          "tag": "BITD"
+        }
+      ],
+      "width": 16,
+      "height": 7,
+      "pitch": 16,
+      "bpp": 8,
+      "regX": 8,
+      "regY": 3,
+      "clut": 80,
+      "top": 397,
+      "left": 110,
+      "file": "062_splat.png"
+    },
+    {
+      "slot": 62,
+      "member": 63,
+      "res": 220,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "melt",
+      "strings": [
+        "melt"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 223,
+          "tag": "BITD"
+        }
+      ],
+      "width": 17,
+      "height": 13,
+      "pitch": 18,
+      "bpp": 8,
+      "regX": 8,
+      "regY": 6,
+      "clut": 80,
+      "top": 261,
+      "left": 226,
+      "file": "063_melt.png"
+    },
+    {
+      "slot": 63,
+      "member": 64,
+      "res": 186,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "melt",
+      "strings": [
+        "melt"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 187,
+          "tag": "BITD"
+        }
+      ],
+      "width": 22,
+      "height": 16,
+      "pitch": 22,
+      "bpp": 8,
+      "regX": 11,
+      "regY": 8,
+      "clut": 80,
+      "top": 401,
+      "left": 192,
+      "file": "064_melt.png"
+    },
+    {
+      "slot": 64,
+      "member": 65,
+      "res": 304,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "melt",
+      "strings": [
+        "melt"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 151,
+          "tag": "BITD"
+        }
+      ],
+      "width": 22,
+      "height": 16,
+      "pitch": 22,
+      "bpp": 8,
+      "regX": 11,
+      "regY": 8,
+      "clut": 80,
+      "top": 401,
+      "left": 192,
+      "file": "065_melt.png"
+    },
+    {
+      "slot": 65,
+      "member": 66,
+      "res": 305,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "melt",
+      "strings": [
+        "melt"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 201,
+          "tag": "BITD"
+        }
+      ],
+      "width": 22,
+      "height": 16,
+      "pitch": 22,
+      "bpp": 8,
+      "regX": 11,
+      "regY": 8,
+      "clut": 80,
+      "top": 401,
+      "left": 192,
+      "file": "066_melt.png"
+    },
+    {
+      "slot": 66,
+      "member": 67,
+      "res": 51,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "nothing",
+      "strings": [
+        "nothing"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [],
+      "width": 0,
+      "height": 0,
+      "pitch": 0,
+      "bpp": 32,
+      "regX": 0,
+      "regY": 0,
+      "clut": -101,
+      "top": 0,
+      "left": 0
+    },
+    {
+      "slot": 67,
+      "member": 68,
+      "res": 117,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "nothing",
+      "strings": [
+        "nothing"
+      ],
+      "info_len": 55,
+      "data_len": 28,
+      "kids": [],
+      "width": 0,
+      "height": 0,
+      "pitch": 0,
+      "bpp": 32,
+      "regX": 0,
+      "regY": 0,
+      "clut": -101,
+      "top": 0,
+      "left": 0
+    },
+    {
+      "slot": 68,
+      "member": 69,
+      "res": 158,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "ground",
+      "strings": [
+        "ground"
+      ],
+      "info_len": 54,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 160,
+          "tag": "BITD"
+        }
+      ],
+      "width": 600,
+      "height": 320,
+      "pitch": 600,
+      "bpp": 8,
+      "regX": 300,
+      "regY": 160,
+      "clut": 80,
+      "top": 0,
+      "left": 0,
+      "file": "069_ground.png"
+    },
+    {
+      "slot": 69,
+      "member": 70,
+      "res": 398,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "text",
+      "strings": [
+        "text"
+      ],
+      "info_len": 52,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 421,
+          "tag": "BITD"
+        }
+      ],
+      "width": 374,
+      "height": 28,
+      "pitch": 374,
+      "bpp": 8,
+      "regX": 187,
+      "regY": 12,
+      "clut": 80,
+      "top": 148,
+      "left": 113,
+      "file": "070_text.png"
+    },
+    {
+      "slot": 70,
+      "member": 71,
+      "res": 15,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "snowcraft_key",
+      "strings": [
+        "snowcraft_key"
+      ],
+      "info_len": 61,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 354,
+          "tag": "BITD"
+        }
+      ],
+      "width": 203,
+      "height": 31,
+      "pitch": 204,
+      "bpp": 8,
+      "regX": 111,
+      "regY": 14,
+      "clut": 80,
+      "top": 146,
+      "left": 189,
+      "file": "071_snowcraft_key.png"
+    },
+    {
+      "slot": 71,
+      "member": 72,
+      "res": 513,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "snowcraft_palatte",
+      "strings": [
+        "snowcraft_palatte"
+      ],
+      "info_len": 65,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 514,
+          "tag": "BITD"
+        }
+      ],
+      "width": 84,
+      "height": 22,
+      "pitch": 84,
+      "bpp": 8,
+      "regX": -216,
+      "regY": -138,
+      "clut": 80,
+      "top": 298,
+      "left": 516,
+      "file": "072_snowcraft_palatte.png"
+    },
+    {
+      "slot": 72,
+      "member": 73,
+      "res": 560,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "",
+      "strings": [],
+      "info_len": 49,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 558,
+          "tag": "BITD"
+        }
+      ],
+      "width": 86,
+      "height": 22,
+      "pitch": 86,
+      "bpp": 8,
+      "regX": 43,
+      "regY": 11,
+      "clut": 80,
+      "top": 363,
+      "left": 303,
+      "file": "073_unnamed.png"
+    },
+    {
+      "slot": 73,
+      "member": 74,
+      "res": 561,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "",
+      "strings": [],
+      "info_len": 49,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 559,
+          "tag": "BITD"
+        }
+      ],
+      "width": 86,
+      "height": 22,
+      "pitch": 86,
+      "bpp": 8,
+      "regX": 43,
+      "regY": 11,
+      "clut": 80,
+      "top": 363,
+      "left": 303,
+      "file": "074_unnamed.png"
+    },
+    {
+      "slot": 74,
+      "member": 75,
+      "res": 257,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "",
+      "strings": [],
+      "info_len": 49,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 255,
+          "tag": "BITD"
+        }
+      ],
+      "width": 87,
+      "height": 22,
+      "pitch": 88,
+      "bpp": 8,
+      "regX": 43,
+      "regY": 11,
+      "clut": 80,
+      "top": 363,
+      "left": 303,
+      "file": "075_unnamed.png"
+    },
+    {
+      "slot": 75,
+      "member": 76,
+      "res": 193,
+      "type": "script",
+      "type_id": 11,
+      "name": "",
+      "strings": [],
+      "info_len": 102,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 77,
+      "member": 78,
+      "res": 468,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "",
+      "strings": [],
+      "info_len": 38,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 456,
+          "tag": "BITD"
+        }
+      ],
+      "width": 158,
+      "height": 23,
+      "pitch": 158,
+      "bpp": 8,
+      "regX": 79,
+      "regY": 11,
+      "clut": 80,
+      "top": 399,
+      "left": 302,
+      "file": "078_unnamed.png"
+    },
+    {
+      "slot": 78,
+      "member": 79,
+      "res": 411,
+      "type": "bitmap",
+      "type_id": 1,
+      "name": "snowcraft_256",
+      "strings": [
+        "snowcraft_256"
+      ],
+      "info_len": 61,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 412,
+          "tag": "BITD"
+        }
+      ],
+      "width": 600,
+      "height": 320,
+      "pitch": 600,
+      "bpp": 8,
+      "regX": 300,
+      "regY": 160,
+      "clut": 80,
+      "top": 0,
+      "left": 0,
+      "file": "079_snowcraft_256.png"
+    },
+    {
+      "slot": 79,
+      "member": 80,
+      "res": 407,
+      "type": "palette",
+      "type_id": 4,
+      "name": "snowcraft_256 Palette",
+      "strings": [
+        "snowcraft_256 Palette"
+      ],
+      "info_len": 69,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 409,
+          "tag": "CLUT"
+        }
+      ]
+    },
+    {
+      "slot": 80,
+      "member": 81,
+      "res": 437,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_WAVE",
+      "strings": [
+        "bird_tweets",
+        "kMoaCfFormat_WAVE"
+      ],
+      "info_len": 138,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 439,
+          "tag": "snd "
+        },
+        {
+          "id": 442,
+          "tag": "sndH"
+        },
+        {
+          "id": 443,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "081_kMoaCfFormat_WAVE.wav",
+      "rate": 11025,
+      "samples": 13568,
+      "mean": 128.3
+    },
+    {
+      "slot": 81,
+      "member": 82,
+      "res": 242,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "laugh",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 244,
+          "tag": "snd "
+        },
+        {
+          "id": 247,
+          "tag": "sndH"
+        },
+        {
+          "id": 248,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "082_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 28913,
+      "mean": 128.2
+    },
+    {
+      "slot": 82,
+      "member": 83,
+      "res": 399,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_WAVE",
+      "strings": [
+        "Ahhhh!",
+        "kMoaCfFormat_WAVE"
+      ],
+      "info_len": 133,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 401,
+          "tag": "snd "
+        },
+        {
+          "id": 405,
+          "tag": "sndH"
+        },
+        {
+          "id": 406,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "083_kMoaCfFormat_WAVE.wav",
+      "rate": 11025,
+      "samples": 13172,
+      "mean": 128.0
+    },
+    {
+      "slot": 83,
+      "member": 84,
+      "res": 250,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "ugly",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 130,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 256,
+          "tag": "snd "
+        },
+        {
+          "id": 258,
+          "tag": "sndH"
+        },
+        {
+          "id": 259,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "084_kMoaCfFormat_snd.wav",
+      "rate": 11127,
+      "samples": 20665,
+      "mean": 125.4
+    },
+    {
+      "slot": 84,
+      "member": 85,
+      "res": 80,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_AIFF",
+      "strings": [
+        "short_chirps",
+        "kMoaCfFormat_AIFF"
+      ],
+      "info_len": 139,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 81,
+          "tag": "snd "
+        },
+        {
+          "id": 83,
+          "tag": "sndH"
+        },
+        {
+          "id": 85,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "085_kMoaCfFormat_AIFF.wav",
+      "rate": 22254,
+      "samples": 12672,
+      "mean": 128.4
+    },
+    {
+      "slot": 85,
+      "member": 86,
+      "res": 266,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "Whoosh",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 132,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 268,
+          "tag": "snd "
+        },
+        {
+          "id": 270,
+          "tag": "sndH"
+        },
+        {
+          "id": 271,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "086_kMoaCfFormat_snd.wav",
+      "rate": 11127,
+      "samples": 10112,
+      "mean": 127.3
+    },
+    {
+      "slot": 86,
+      "member": 87,
+      "res": 272,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "kids3",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 274,
+          "tag": "snd "
+        },
+        {
+          "id": 277,
+          "tag": "sndH"
+        },
+        {
+          "id": 278,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "087_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 9088,
+      "mean": 127.4
+    },
+    {
+      "slot": 87,
+      "member": 88,
+      "res": 199,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_AIFF",
+      "strings": [
+        "step",
+        "kMoaCfFormat_AIFF"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 359,
+          "tag": "snd "
+        },
+        {
+          "id": 404,
+          "tag": "sndH"
+        },
+        {
+          "id": 366,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "088_kMoaCfFormat_AIFF.wav",
+      "rate": 22254,
+      "samples": 7285,
+      "mean": 128.0
+    },
+    {
+      "slot": 88,
+      "member": 89,
+      "res": 279,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "kids2",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 281,
+          "tag": "snd "
+        },
+        {
+          "id": 283,
+          "tag": "sndH"
+        },
+        {
+          "id": 284,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "089_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 6422,
+      "mean": 126.3
+    },
+    {
+      "slot": 89,
+      "member": 90,
+      "res": 285,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "kids1",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 287,
+          "tag": "snd "
+        },
+        {
+          "id": 289,
+          "tag": "sndH"
+        },
+        {
+          "id": 290,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "090_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 5638,
+      "mean": 126.5
+    },
+    {
+      "slot": 90,
+      "member": 91,
+      "res": 291,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "hit1",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 130,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 293,
+          "tag": "snd "
+        },
+        {
+          "id": 295,
+          "tag": "sndH"
+        },
+        {
+          "id": 296,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "091_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 4445,
+      "mean": 128.2
+    },
+    {
+      "slot": 91,
+      "member": 92,
+      "res": 297,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "Whoosh Percusive",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 142,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 300,
+          "tag": "snd "
+        },
+        {
+          "id": 302,
+          "tag": "sndH"
+        },
+        {
+          "id": 307,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "092_kMoaCfFormat_snd.wav",
+      "rate": 11127,
+      "samples": 2135,
+      "mean": 126.9
+    },
+    {
+      "slot": 92,
+      "member": 93,
+      "res": 308,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "Uh",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 128,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 310,
+          "tag": "snd "
+        },
+        {
+          "id": 312,
+          "tag": "sndH"
+        },
+        {
+          "id": 315,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "093_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 1784,
+      "mean": 126.5
+    },
+    {
+      "slot": 93,
+      "member": 94,
+      "res": 316,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "splat",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 131,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 318,
+          "tag": "snd "
+        },
+        {
+          "id": 320,
+          "tag": "sndH"
+        },
+        {
+          "id": 322,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "094_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 1159,
+      "mean": 128.5
+    },
+    {
+      "slot": 94,
+      "member": 95,
+      "res": 153,
+      "type": "script",
+      "type_id": 11,
+      "name": "repeat While soundBusy(1)",
+      "strings": [
+        "repeat While soundBusy(1)"
+      ],
+      "info_len": 129,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 95,
+      "member": 96,
+      "res": 581,
+      "type": "script",
+      "type_id": 11,
+      "name": "",
+      "strings": [],
+      "info_len": 102,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 96,
+      "member": 97,
+      "res": 373,
+      "type": "script",
+      "type_id": 11,
+      "name": "continue",
+      "strings": [
+        "continue"
+      ],
+      "info_len": 112,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 97,
+      "member": 98,
+      "res": 13,
+      "type": "script",
+      "type_id": 11,
+      "name": "Event Loop",
+      "strings": [
+        "Event Loop"
+      ],
+      "info_len": 114,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 98,
+      "member": 99,
+      "res": 27,
+      "type": "script",
+      "type_id": 11,
+      "name": "GREEN DUDES SCRIPT",
+      "strings": [
+        "GREEN DUDES SCRIPT"
+      ],
+      "info_len": 122,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 99,
+      "member": 100,
+      "res": 152,
+      "type": "script",
+      "type_id": 11,
+      "name": "RED DUDES SCRIPT",
+      "strings": [
+        "RED DUDES SCRIPT"
+      ],
+      "info_len": 120,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 100,
+      "member": 101,
+      "res": 303,
+      "type": "script",
+      "type_id": 11,
+      "name": "Snowball red",
+      "strings": [
+        "Snowball red"
+      ],
+      "info_len": 116,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 101,
+      "member": 102,
+      "res": 334,
+      "type": "script",
+      "type_id": 11,
+      "name": "Snowballs Green",
+      "strings": [
+        "Snowballs Green"
+      ],
+      "info_len": 119,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 102,
+      "member": 103,
+      "res": 434,
+      "type": "script",
+      "type_id": 11,
+      "name": "",
+      "strings": [],
+      "info_len": 102,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 103,
+      "member": 104,
+      "res": 131,
+      "type": "script",
+      "type_id": 11,
+      "name": "movie script",
+      "strings": [
+        "movie script"
+      ],
+      "info_len": 116,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 104,
+      "member": 105,
+      "res": 490,
+      "type": "script",
+      "type_id": 11,
+      "name": "wait",
+      "strings": [
+        "wait"
+      ],
+      "info_len": 108,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 105,
+      "member": 106,
+      "res": 527,
+      "type": "script",
+      "type_id": 11,
+      "name": "",
+      "strings": [],
+      "info_len": 102,
+      "data_len": 2,
+      "kids": []
+    },
+    {
+      "slot": 106,
+      "member": 107,
+      "res": 430,
+      "type": "field",
+      "type_id": 3,
+      "name": "",
+      "strings": [],
+      "info_len": 70,
+      "data_len": 28,
+      "kids": [
+        {
+          "id": 433,
+          "tag": "STXT"
+        }
+      ]
+    },
+    {
+      "slot": 110,
+      "member": 111,
+      "res": 469,
+      "type": "sound",
+      "type_id": 6,
+      "name": "kMoaCfFormat_snd",
+      "strings": [
+        "hit2",
+        "kMoaCfFormat_snd"
+      ],
+      "info_len": 130,
+      "data_len": 0,
+      "kids": [
+        {
+          "id": 539,
+          "tag": "snd "
+        },
+        {
+          "id": 170,
+          "tag": "sndH"
+        },
+        {
+          "id": 579,
+          "tag": "sndS"
+        }
+      ],
+      "sound_kids": [
+        "snd ",
+        "sndH",
+        "sndS"
+      ],
+      "file": "111_kMoaCfFormat_snd.wav",
+      "rate": 11025,
+      "samples": 3264,
+      "mean": 128.1
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+
+===== script[0] res=149 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on exitFrame()
+  preLoad(1, 77)
+  return
+
+===== script[1] res=576 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on mouseDown()
+  clearGlobals()
+  go(1)
+  return
+
+===== script[2] res=260 flags=0x0 props=['gd', 'level'] globals=[] =====
+consts: ['nothing', 'G yea', 'nothing', 'GreenWin', 'Level', 'Number of Green:', 'Level:']
+
+on exitFrame()
+  -- vars: n
+  if not (gRDead = 3) then goto 136
+  set n = 18
+  if not (n <= 29) then goto 66
+  if not (the memberNum of sprite n = the number of member 0 lib 'nothing') then goto 44
+  nothing()
+  goto 57
+  set the memberNum of sprite n = the number of member 0 lib 'G yea'
+  set n = (1 + n)
+  end repeat  -- back to 12
+  updateStage()
+  set n = 35
+  if not (n <= 59) then goto 104
+  set the memberNum of sprite n = the number of member 0 lib 'nothing'
+  set n = (1 + n)
+  end repeat  -- back to 74
+  if not soundBusy(1) then goto 115
+  end repeat  -- back to 104
+  ridicule()
+  ridicule()
+  clearGlobals()
+  go('GreenWin')
+  goto 175
+  if not (gGdead = gd) then goto 167
+  clearGlobals()
+  nextLevel()
+  go(('Level' && (level + 1)))
+  goto 175
+  go(the frame)
+  return
+
+on getPropertyDescriptionList()
+  -- vars: propList, tempList
+  set propList = #[]
+  set tempList = #[#format: #integer, #default: 3, #comment: 'Number of Green:']
+  addProp(propList, #gd, tempList)
+  set tempList = #[#format: #integer, #default: 2, #comment: 'Level:']
+  addProp(propList, #level, tempList)
+  return(propList)
+  return
+
+===== script[3] res=582 flags=0x0 props=['sp', 'myClock', 'myTempo', 'myDirection', 'myMove', 'mySteps', 'myHits'] globals=['gRDead', 'gGdead'] =====
+consts: ['nothing', 'G ready', 'shadow', 'G ready', 'G Walk V1', 'G Walk H1', 'G windup', 'G windup', 'G windup', 'G cock', 'G cock', 'nothing', 'G toss', 'G toss', 'sb', 100000, 'G toss', 'G ready', 'G Walk H1', 'G ready', 'G Walk H2', 'G windup', 'step', 'G Walk H2', 'G ready', 'G Walk H1', 'G windup', 'step', 'G Walk V1', 'G windup', 'G Walk V2', 'G windup', 'step', 'G Walk V2', 'G windup', 'G Walk V1', 'G windup', 'step', 'G Hit', 'G Hit2', 'G ow', 'hit2', 'G down', 'nothing', 'kids', 'G down', 'nothing', 'G dead', 'G down', 'G ow', 'shadow', 'G ow', 'G recover', 'G recover', 'G ready']
+
+on beginSprite(me)
+  set sp = the spriteNum of me
+  set myMove = random(50)
+  if not (the memberNum of sprite sp = the number of member 0 lib 'nothing') then goto 38
+  nothing()
+  goto 82
+  set the memberNum of sprite sp = the number of member 0 lib 'G ready'
+  set the memberNum of sprite (sp - 15) = the number of member 0 lib 'shadow'
+  set the loc of sprite (sp - 15) = the memberNum of sprite sp
+  set myTempo = 5
+  return
+
+on prepareFrame(me)
+  -- vars: mn, n
+  if not (the timer > (myClock + myTempo)) then goto 1535
+  if not (myMove > 0) then goto 27
+  set myMove = (myMove - 1)
+  set myClock = the timer
+  if not (the memberNum of sprite sp > 0) then goto 61
+  set mn = the name of member(the memberNum of sprite sp)
+  goto 62
+  return
+  if not (myDirection > point(3, 6)) then goto 86
+  set myDirection = point(3, 6)
+  set the loc of sprite (sp - 15) = the loc of sprite sp
+  peek 0   stack=['mn']
+  if not (mn = 'G ready') then goto 309
+  peek 0   stack=['random(10)']
+  if not (random(10) = 1) then goto 186
+  set myMove = random(99)
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk V1'
+  if not (random(2) = 2) then goto 171
+  set myDirection = point(2, 1)
+  goto 183
+  set myDirection = point(-(2), -(1))
+  goto 304
+  peek 0   stack=[]
+  if not (<?> = 2) then goto 251
+  set myMove = 5
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk H1'
+  if not (random(2) = 2) then goto 236
+  set myDirection = point(1, 2)
+  goto 248
+  set myDirection = point(-(1), -(2))
+  goto 304
+  peek 0   stack=[]
+  if not (<?> = 3) then goto 279
+  set myMove = 5
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  goto 304
+  peek 0   stack=[]
+  if not (<?> = 4) then goto 304
+  set myMove = 5
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G windup') then goto 351
+  if not (myMove = 0) then goto 348
+  set the memberNum of sprite sp = the number of member 0 lib 'G cock'
+  set myMove = (random(10) + 5)
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G cock') then goto 477
+  if not (myMove = 0) then goto 474
+  set n = 40
+  if not (n <= 49) then goto 474
+  if not (the memberNum of sprite n = the number of member 0 lib 'nothing') then goto 465
+  set myMove = 5
+  set the memberNum of sprite sp = the number of member 0 lib 'G toss'
+  set the memberNum of sprite sp = the number of member 0 lib 'G toss'
+  set the memberNum of sprite n = the number of member 0 lib ('sb' && (random(4) + 4))
+  set the loc of sprite n = the loc of sprite sp
+  set n = 100000
+  return
+  set n = (1 + n)
+  end repeat  -- back to 370
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G toss') then goto 508
+  if not (myMove = 0) then goto 505
+  set the memberNum of sprite sp = the number of member 0 lib 'G ready'
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Walk H1') then goto 672
+  if not (myMove = 0) then goto 539
+  set the memberNum of sprite sp = the number of member 0 lib 'G ready'
+  goto 552
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk H2'
+  if not (the locH of sprite sp < 40) then goto 574
+  set myDirection = point(4, 1)
+  if not (the locV of sprite sp < 40) then goto 596
+  set myDirection = point(1, 4)
+  set the loc of sprite sp = (the loc of sprite sp + myDirection)
+  if not (the locH of sprite sp > ((320 - the locV of sprite sp) * 2)) then goto 647
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  if not soundBusy(1) then goto 663
+  nothing()
+  goto 669
+  puppetSound('step')
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Walk H2') then goto 836
+  if not (myMove = 0) then goto 703
+  set the memberNum of sprite sp = the number of member 0 lib 'G ready'
+  goto 716
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk H1'
+  if not (the locH of sprite sp < 40) then goto 738
+  set myDirection = point(4, 1)
+  if not (the locV of sprite sp < 40) then goto 760
+  set myDirection = point(1, 4)
+  set the loc of sprite sp = (the loc of sprite sp + myDirection)
+  if not (the locH of sprite sp > ((320 - the locV of sprite sp) * 2)) then goto 811
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  if not soundBusy(1) then goto 827
+  nothing()
+  goto 833
+  puppetSound('step')
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Walk V1') then goto 1001
+  if not (myMove = 0) then goto 867
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  goto 880
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk V2'
+  if not (the locH of sprite sp < 40) then goto 902
+  set myDirection = point(4, 1)
+  if not (the locV of sprite sp < 40) then goto 924
+  set myDirection = point(1, 4)
+  set the loc of sprite sp = (the loc of sprite sp + myDirection)
+  if not (the locH of sprite sp > ((320 - the locV of sprite sp) * 2)) then goto 975
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  if not soundBusy(1) then goto 991
+  nothing()
+  goto 998
+  puppetSound('step')
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Walk V2') then goto 1170
+  if not (myMove = 0) then goto 1034
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  goto 1048
+  set the memberNum of sprite sp = the number of member 0 lib 'G Walk V1'
+  if not (the locH of sprite sp < 40) then goto 1070
+  set myDirection = point(4, 1)
+  if not (the locV of sprite sp < 40) then goto 1092
+  set myDirection = point(1, 4)
+  set the loc of sprite sp = (the loc of sprite sp + myDirection)
+  if not (the locH of sprite sp > ((320 - the locV of sprite sp) * 2)) then goto 1144
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  if not soundBusy(1) then goto 1160
+  nothing()
+  goto 1167
+  puppetSound('step')
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Hit') then goto 1201
+  set myMove = 1
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G Hit2') then goto 1396
+  if not (myMove = 0) then goto 1393
+  set myHits = (myHits + 1)
+  if not (myHits = 1) then goto 1253
+  set myMove = 10
+  set the memberNum of sprite sp = the number of member 0 lib 'G ow'
+  goto 1393
+  if not (myHits = 2) then goto 1306
+  puppetSound('hit2')
+  set myMove = 25
+  set the memberNum of sprite sp = the number of member 0 lib 'G down'
+  set the memberNum of sprite (sp - 15) = the number of member 0 lib 'nothing'
+  goto 1393
+  if not (myHits = 3) then goto 1393
+  puppetSound(('kids' & random(3)))
+  set myMove = -(1)
+  set the loc of sprite (sp - 15) = the loc of sprite sp
+  set the memberNum of sprite (sp - 15) = (the number of member 0 lib 'G down' + random(3))
+  set the memberNum of sprite sp = the number of member 0 lib 'nothing'
+  set gGdead = (gGdead + 1)
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G dead') then goto 1412
+  nothing()
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G down') then goto 1466
+  if not (myMove = 0) then goto 1463
+  set the memberNum of sprite sp = the number of member 0 lib 'G ow'
+  set the memberNum of sprite (sp - 15) = the number of member 0 lib 'shadow'
+  set myMove = 5
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G ow') then goto 1503
+  if not (myMove = 0) then goto 1500
+  set the memberNum of sprite sp = the number of member 0 lib 'G recover'
+  set myMove = 5
+  goto 1533
+  peek 0   stack=[]
+  if not (<?> = 'G recover') then goto 1533
+  if not (myMove = 0) then goto 1533
+  set the memberNum of sprite sp = the number of member 0 lib 'G ready'
+  return
+
+===== script[4] res=448 flags=0x0 props=['sp', 'myClock', 'myTempo', 'myDirection', 'myMove', 'mySteps', 'myHits'] globals=['gRDead', 'gGdead'] =====
+consts: ['shadow', 'R hit', 'R hit2', 'R hit2', 'Ahhhh!', 'R dead', 'nothing', 'nothing', 'nothing', 'bird_tweets', 'R daze1', 'R daze1', 'R daze2', 'R daze2', 'R daze3', 'R daze3', 'R ready', 'R daze1', 'R hit', 'R pop', 'R pop', 'power 0', 'R dead', 'short_chirps', 'R hit', 'R ready', 'nothing', 'nothing', 'R hit', 'R cock', 'R cock', 'R hit', 'power 0', 'nothing', 'R toss', 'R toss', 'nothing', 'sb', 100000]
+
+on beginSprite(me)
+  set sp = the spriteNum of me
+  set the memberNum of sprite (sp - 15) = the number of member 0 lib 'shadow'
+  set the loc of sprite (sp - 15) = the memberNum of sprite sp
+  set the constraint of sprite sp = 1
+  set myTempo = 5
+  return
+
+on prepareFrame(me)
+  -- vars: mn
+  if not (the timer > (myClock + myTempo)) then goto 350
+  if not (myMove > 0) then goto 27
+  set myMove = (myMove - 1)
+  set the loc of sprite (sp - 15) = the loc of sprite sp
+  set myClock = the timer
+  if not (the memberNum of sprite sp > 0) then goto 76
+  set mn = the name of member(the memberNum of sprite sp)
+  goto 77
+  return
+  peek 0   stack=['mn']
+  if not (mn = 'R hit') then goto 103
+  set the memberNum of sprite sp = the number of member 0 lib 'R hit2'
+  goto 348
+  peek 0   stack=[]
+  if not (<?> = 'R hit2') then goto 249
+  if not (myMove = 0) then goto 246
+  set myHits = (myHits + 1)
+  if not (myHits = 2) then goto 219
+  set the loc of sprite (sp - 15) = the loc of sprite sp
+  puppetSound('Ahhhh!')
+  set the memberNum of sprite (sp - 15) = the number of member 0 lib 'R dead'
+  set the memberNum of sprite sp = the number of member 0 lib 'nothing'
+  set the memberNum of sprite 33 = the number of member 0 lib 'nothing'
+  set the memberNum of sprite 34 = the number of member 0 lib 'nothing'
+  set gRDead = (gRDead + 1)
+  goto 246
+  puppetSound('bird_tweets')
+  set the memberNum of sprite sp = the number of member 0 lib 'R daze1'
+  set mySteps = 25
+  set myMove = 3
+  goto 348
+  peek 0   stack=[]
+  if not (<?> = 'R daze1') then goto 273
+  set the memberNum of sprite sp = the number of member 0 lib 'R daze2'
+  goto 348
+  peek 0   stack=[]
+  if not (<?> = 'R daze2') then goto 297
+  set the memberNum of sprite sp = the number of member 0 lib 'R daze3'
+  goto 348
+  peek 0   stack=[]
+  if not (<?> = 'R daze3') then goto 348
+  set mySteps = (mySteps - 1)
+  if not (mySteps = 0) then goto 335
+  set the memberNum of sprite sp = the number of member 0 lib 'R ready'
+  goto 348
+  set the memberNum of sprite sp = the number of member 0 lib 'R daze1'
+  return
+
+on mouseEnter()
+  if not (the memberNum of sprite sp < the number of member 0 lib 'R hit') then goto 83
+  set the memberNum of sprite sp = the number of member 0 lib 'R pop'
+  set the memberNum of sprite 33 = the number of member 0 lib 'R pop'
+  set the memberNum of sprite 34 = the number of member 0 lib 'power 0'
+  set the loc of sprite 33 = the loc of sprite sp
+  set the loc of sprite 34 = the loc of sprite sp
+  goto 106
+  if not (the memberNum of sprite sp < the number of member 0 lib 'R dead') then goto 106
+  puppetSound('short_chirps')
+  return
+
+on mouseLeave()
+  if not (the memberNum of sprite sp < the number of member 0 lib 'R hit') then goto 56
+  set the memberNum of sprite sp = the number of member 0 lib 'R ready'
+  set the memberNum of sprite 33 = the number of member 0 lib 'nothing'
+  set the memberNum of sprite 34 = the number of member 0 lib 'nothing'
+  return
+
+on mouseDown()
+  -- vars: oH, oV, powerTime, power, n
+  set oH = (the mouseH - the locH of sprite sp)
+  set oV = (the mouseV - the locV of sprite sp)
+  set powerTime = the timer
+  if not (the memberNum of sprite sp < the number of member 0 lib 'R hit') then goto 78
+  set the memberNum of sprite sp = the number of member 0 lib 'R cock'
+  set the memberNum of sprite 33 = the number of member 0 lib 'R cock'
+  goto 79
+  return
+  if not the stillDown then goto 259
+  if not (the memberNum of sprite sp < the number of member 0 lib 'R hit') then goto 256
+  set the locH of sprite sp = (the mouseH - oH)
+  set the locV of sprite sp = (the mouseV - oV)
+  if not (the locH of sprite sp < ((320 - the locV of sprite sp) * 2)) then goto 171
+  set the locH of sprite sp = ((320 - the locV of sprite sp) * 2)
+  set the loc of sprite 33 = the loc of sprite sp
+  set the loc of sprite 34 = the loc of sprite sp
+  set power = ((the timer - powerTime) / 5)
+  if not (power > 8) then goto 222
+  set power = 8
+  goto 232
+  if not (power < 0) then goto 232
+  set power = 0
+  set the memberNum of sprite 34 = (the number of member 0 lib 'power 0' + power)
+  updateStage()
+  goto 257
+  return
+  end repeat  -- back to 79
+  set n = 50
+  if not (n <= 59) then goto 375
+  if not (the memberNum of sprite n = the number of member 0 lib 'nothing') then goto 366
+  set the memberNum of sprite sp = the number of member 0 lib 'R toss'
+  set the memberNum of sprite 33 = the number of member 0 lib 'R toss'
+  set the memberNum of sprite 34 = the number of member 0 lib 'nothing'
+  set the memberNum of sprite n = the number of member 0 lib ('sb' && power)
+  set the loc of sprite n = the loc of sprite sp
+  set n = 100000
+  return
+  set n = (1 + n)
+  end repeat  -- back to 263
+  return
+
+===== script[5] res=321 flags=0x0 props=['sp', 'myClock', 'myTempo', 'myRange'] globals=[] =====
+consts: ['nothing', 'sb', 'snowball', 'Whoosh', 'Whoosh Percusive', 'snowball', 'G recover', 'G hit', 'nothing', 'hit1', 'drop', 'nothing', 'drop', 'splat', 'splat', 'melt']
+
+on beginSprite(me)
+  set sp = the spriteNum of me
+  set myTempo = 2
+  return
+
+on prepareFrame(me)
+  -- vars: mn, n
+  if not (the timer > (myClock + myTempo)) then goto 426
+  if not (the memberNum of sprite sp < 1) then goto 26
+  return
+  set mn = the name of member(the memberNum of sprite sp)
+  set myClock = the timer
+  if not (mn = 'nothing') then goto 55
+  return
+  of   stack=['0', '0', '1', '0', '0', '0', '0', '0', 'mn']
+  if not (mn = 'sb') then goto 133
+  of   stack=['0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '2', '0', '0', '0', '0', '0', 'mn']
+  set myRange = (integer(mn) * 2)
+  set the memberNum of sprite sp = the number of member 0 lib 'snowball'
+  if not (myRange = 16) then goto 124
+  puppetSound('Whoosh')
+  goto 130
+  puppetSound('Whoosh Percusive')
+  goto 426
+  if not (mn = 'snowball') then goto 291
+  set the loc of sprite sp = (the loc of sprite sp + point(-(20), -(10)))
+  set myRange = (myRange - 1)
+  if not (myRange > 0) then goto 275
+  set n = 18
+  if not (n <= 29) then goto 272
+  intersects   stack=['0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '2', '0', '0', '0', '0', '0', 'sp', 'n']
+  if not n then goto 263
+  if not (the memberNum of sprite n > the number of member 0 lib 'G recover') then goto 222
+  nothing()
+  goto 263
+  set the memberNum of sprite n = the number of member 0 lib 'G hit'
+  set the memberNum of sprite sp = the number of member 0 lib 'nothing'
+  puppetSound('hit1')
+  updateStage()
+  set n = 10000
+  set n = (1 + n)
+  end repeat  -- back to 182
+  goto 288
+  set the memberNum of sprite sp = the number of member 0 lib 'drop'
+  goto 426
+  if not (mn = 'nothing') then goto 306
+  nothing()
+  goto 426
+  if not (mn = 'drop') then goto 355
+  set the loc of sprite sp = (the loc of sprite sp + point(-(10), -(5)))
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  goto 426
+  if not (mn = 'splat') then goto 403
+  if not soundBusy(1) then goto 379
+  nothing()
+  goto 385
+  puppetSound('splat')
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  goto 426
+  if not (mn = 'melt') then goto 426
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  return sp
+  -- stack left: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0
+
+===== script[6] res=344 flags=0x0 props=['myClock', 'myTempo', 'myRange'] globals=['greenDead', 'redDead'] =====
+consts: ['sb', 'snowball', 'Whoosh', 'Whoosh Percusive', 'snowball', 'R dead', 'nothing', 'R hit', 'nothing', 'nothing', 'nothing', 'hit1', 'drop', 'nothing', 'drop', 'splat', 'splat', 'melt']
+
+on prepareFrame(me)
+  -- vars: sp, mn, n
+  set sp = the spriteNum of me
+  if not (the memberNum of sprite sp < 1) then goto 19
+  return
+  set mn = the name of member(the memberNum of sprite sp)
+  set myTempo = 2
+  if not (the timer > (myClock + myTempo)) then goto 471
+  set myClock = the timer
+  of   stack=['0', '0', '1', '0', '0', '0', '0', '0', 'mn']
+  if not (mn = 'sb') then goto 134
+  of   stack=['0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '2', '0', '0', '0', '0', '0', 'mn']
+  set myRange = (integer(mn) * 2)
+  set the memberNum of sprite sp = the number of member 0 lib 'snowball'
+  if not (myRange = 16) then goto 125
+  puppetSound('Whoosh')
+  goto 131
+  puppetSound('Whoosh Percusive')
+  goto 471
+  if not (mn = 'snowball') then goto 338
+  set the loc of sprite sp = (the loc of sprite sp + point(20, 10))
+  set myRange = (myRange - 1)
+  if not (myRange > 0) then goto 322
+  set n = 30
+  if not (n <= 32) then goto 319
+  intersects   stack=['0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '2', '0', '0', '0', '0', '0', 'sp', 'n']
+  if not n then goto 310
+  if not (the name of member(the memberNum of sprite n) = 'R dead') then goto 222
+  nothing()
+  goto 310
+  if not (the name of member(the memberNum of sprite n) = 'nothing') then goto 247
+  nothing()
+  goto 310
+  set the memberNum of sprite n = the number of member 0 lib 'R hit'
+  set the memberNum of sprite sp = the number of member 0 lib 'nothing'
+  set the memberNum of sprite 33 = the number of member 0 lib 'nothing'
+  set the memberNum of sprite 34 = the number of member 0 lib 'nothing'
+  puppetSound('hit1')
+  set n = 10000
+  set n = (1 + n)
+  end repeat  -- back to 181
+  goto 335
+  set the memberNum of sprite sp = the number of member 0 lib 'drop'
+  goto 471
+  if not (mn = 'nothing') then goto 353
+  nothing()
+  goto 471
+  if not (mn = 'drop') then goto 400
+  set the loc of sprite sp = (the loc of sprite sp + point(10, 5))
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  goto 471
+  if not (mn = 'splat') then goto 448
+  if not soundBusy(1) then goto 424
+  nothing()
+  goto 430
+  puppetSound('splat')
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  goto 471
+  if not (mn = 'melt') then goto 471
+  set the memberNum of sprite sp = (the memberNum of sprite sp + 1)
+  return sp
+  -- stack left: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0
+
+===== script[7] res=347 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on exitFrame()
+  go(40)
+  return
+
+===== script[8] res=26 flags=0x2 props=[] globals=[] =====
+consts: ['G windup', 'step', 'nothing', 'R rest', 'ugly', 'laugh', 'nothing', 'G yea']
+
+on startMovie()
+  cursor(-(1))
+  clearGlobals()
+  return
+
+on step(sp, myDirection)
+  if not (the locH of sprite sp < 40) then goto 22
+  set myDirection = point(4, 1)
+  if not (the locV of sprite sp < 40) then goto 44
+  set myDirection = point(1, 4)
+  set the loc of sprite sp = (the loc of sprite sp + myDirection)
+  if not (the locH of sprite sp > ((320 - the locV of sprite sp) * 2)) then goto 95
+  set the memberNum of sprite sp = the number of member 0 lib 'G windup'
+  if not soundBusy(1) then goto 111
+  nothing()
+  goto 117
+  puppetSound('step')
+  return
+
+on nextLevel()
+  -- vars: n
+  updateStage()
+  if not soundBusy(1) then goto 93
+  set n = 30
+  if not (n <= 32) then goto 71
+  if not (the memberNum of sprite n = the number of member 0 lib 'nothing') then goto 49
+  nothing()
+  goto 62
+  set the memberNum of sprite n = the number of member 0 lib 'R rest'
+  set n = (1 + n)
+  end repeat  -- back to 17
+  updateStage()
+  startTimer()
+  if not (the timer < 8) then goto 91
+  end repeat  -- back to 79
+  end repeat  -- back to 4
+  puppetSound('ugly')
+  return
+
+on ridicule()
+  -- vars: n
+  puppetSound('laugh')
+  updateStage()
+  if not soundBusy(1) then goto 194
+  set n = 21
+  if not (n <= 29) then goto 87
+  if not (the memberNum of sprite n = the number of member 0 lib 'nothing') then goto 55
+  nothing()
+  goto 78
+  set the memberNum of sprite n = ((the number of member 0 lib 'G yea' + random(3)) - 1)
+  set n = (1 + n)
+  end repeat  -- back to 23
+  if not (the blend of sprite 2 < 99) then goto 114
+  set the blend of sprite 2 = (the blend of sprite 2 + 2)
+  set n = 3
+  if not (n <= 17) then goto 172
+  if not (the blend of sprite n > 5) then goto 156
+  set the blend of sprite n = (the blend of sprite n - 5)
+  goto 163
+  set the blend of sprite n = 0
+  set n = (1 + n)
+  end repeat  -- back to 118
+  updateStage()
+  startTimer()
+  if not (the timer < 8) then goto 192
+  end repeat  -- back to 180
+  end repeat  -- back to 10
+  return
+
+===== script[9] res=311 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on exitFrame()
+  go(the frame)
+  return
+
+===== script[10] res=213 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on exitFrame()
+  go(the frame)
+  return
+
+===== script[14] res=227 flags=0x0 props=[] globals=[] =====
+consts: []
+
+on exitFrame()
+  if not soundBusy(1) then goto 11
+  end repeat  -- back to 0
+  return
+
+===== script[15] res=286 flags=0x0 props=[] globals=[] =====
+consts: ['mailto:wells@nny.com']
+
+on mouseDown()
+  gotoNetPage('mailto:wells@nny.com')
+  return
