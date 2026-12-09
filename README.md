@@ -4,13 +4,13 @@
 
 ![Classic / battle snowball fight](screenshots/Screenshot_2026-12-09_20-30-07.png)
 
-A Linux-friendly fan remake of **Snowcraft**, the classic Director holiday snowball fight.
+A fan remake of **Snowcraft**, the classic Director holiday snowball fight.
 
 All due copyright and credit go to the original developers (Nicholson NY / the Snowcraft team). This is an unofficial fan project — please don’t sue me; I’m just a fan who wanted more snowball fights.
 
 ## What is this?
 
-Snowcraft was a small Macromedia Director game: reds on the right, greens on the left, drag-to-aim, charge a throw, clear the other side. This rebuild uses the original pictures, sounds, and level layouts extracted from `Snowcraft.exe`, rewritten in Python (pygame) so it runs on Linux.
+Snowcraft was a small Macromedia Director game: reds on the right, greens on the left, drag-to-aim, charge a throw, clear the other side. This rebuild uses the original pictures, sounds, and level layouts extracted from `Snowcraft.exe`, rewritten in Python (pygame).
 
 **Classic feel — play as Red.** Pick **Play as Red (default)** and hit Start. You get the original side: three reds you control with the mouse, AI greens marching in. Levels escalate the old way (plus a brutal final wave).
 
@@ -26,13 +26,15 @@ Version folders live under `python/` (`v0.1`, `v0.2`, `v0.3`, …). Newest gamep
 
 ## Run it
 
-Needs Python 3 with **pygame** and **numpy**.
+Needs Python 3 with **pygame** and **numpy** (Windows, macOS, or Linux).
 
 From this folder:
 
 ```bash
 python snowcraft.py
 ```
+
+On Windows you can also use `py snowcraft.py` if `python` isn’t on your PATH.
 
 Optional: start on the last classic level:
 
