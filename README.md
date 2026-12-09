@@ -22,8 +22,6 @@ Snowcraft was a small Macromedia Director game: reds on the right, greens on the
 - **Adventure** — solo trek as one tougher red kid (arrows + Space, no mouse). Walk the snow toward the upper-left, clear encounters, and face a yellow boss. This mode will grow over time.
 - **`-c`** — jump straight to the last classic level.
 
-Version folders live under `python/` (`v0.1`, `v0.2`, `v0.3`, …). Newest gameplay is in the latest version.
-
 ## Run it
 
 Needs Python 3 with **pygame** and **numpy** (Windows, macOS, or Linux).
