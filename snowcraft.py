@@ -21,7 +21,7 @@ import pygame
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EXTRACTED = os.path.join(ROOT, "extracted")
 
-VERSION = "0.3"
+VERSION = "0.4"
 # Unchanged playfield. Larger window; ground art is expanded underneath.
 PLAY_W, PLAY_H = 640, 360
 STAGE_W, STAGE_H = 1920, 1080
@@ -34,6 +34,7 @@ SCORE_FPS = 15
 # Director's timer counts in 1/60ths. Behaviors wait on it.
 TICK_HZ = 60
 PLAYER_SLOTS = 3
+PVP_SLOTS = 6
 
 # Adventure: short trek toward the upper-left with 10 encounters.
 ADV_LIVES = 3
@@ -232,6 +233,20 @@ class Game:
         self.flourish = None  # ('win'|'lose'|'demo'|'adventure', until_tick)
         self.player_team = "red"  # "red" (right) or "green" (left)
         self.battle_demo = False
+        self.demo_join = None  # None (spectate) | "red" | "green"
+        self.demo_hero = None
+        self.pvp_battle = False
+        self.pvp_green_active = None
+        self.pvp_green_charge = False
+        self.pvp_green_charge_start = 0
+        self.menu_page = "main"  # main | demo | adventure
+        self.adv_coop = False
+        self.hero_mouse = None
+        self.lives_kb = ADV_LIVES
+        self.lives_mouse = ADV_LIVES
+        self.charge_held_mouse = False
+        self.charge_start_mouse = 0
+        self.facing_mouse = (-1.0, -0.5)
         self.cheat_last = "-c" in sys.argv
         self.next_channel = 200
         self.menu_rects = {}
@@ -252,16 +267,24 @@ class Game:
 
     def _init_adventure_state(self):
         self.hero = None
+        self.hero_mouse = None
         self.lives = ADV_LIVES
+        self.lives_kb = ADV_LIVES
+        self.lives_mouse = ADV_LIVES
         self.cam_x = 0.0
         self.cam_y = 0.0
         self.facing = (-1.0, -0.5)
+        self.facing_mouse = (-1.0, -0.5)
         self.charge_held = False
         self.charge_start = 0
+        self.charge_held_mouse = False
+        self.charge_start_mouse = 0
         self.encounters = []
         self.adv_kills = 0
         self.adv_goal = 0
         self.invuln_until = 0
+        self.invuln_until_mouse = 0
+        self.adv_coop = False
 
     def _load(self):
         raw = json.load(open(os.path.join(EXTRACTED, "cast.json")))
@@ -271,6 +294,7 @@ class Game:
             if name and name not in self.by_name:
                 self.by_name[name] = member["member"]
         self._register_yellow_cast()
+        self._register_select_ring()
         for frame in json.load(open(os.path.join(EXTRACTED, "frames.json"))):
             self.frames[frame["frame"]] = frame
         for name, fn in SOUNDS.items():
@@ -299,6 +323,24 @@ class Game:
             self.by_name[y_name] = next_id
             next_id += 1
 
+    def _register_select_ring(self):
+        """Cyan feet circle from R pop, without the red kid — for green battle select."""
+        if "select ring" in self.by_name:
+            return
+        pop = self.cast[self.by_name["R pop"]]
+        next_id = max(self.cast) + 1
+        self.cast[next_id] = {
+            "member": next_id,
+            "name": "select ring",
+            "file": "select_ring.png",
+            "regX": pop.get("regX") or 33,
+            "regY": pop.get("regY") or 29,
+            "width": pop.get("width") or 63,
+            "height": pop.get("height") or 49,
+            "alpha": True,
+        }
+        self.by_name["select ring"] = next_id
+
     def mid(self, name):
         return self.by_name[name]
 
@@ -314,7 +356,11 @@ class Game:
         info = self.cast.get(member)
         if not info or not info.get("file"):
             return None
-        image = pygame.image.load(os.path.join(EXTRACTED, "sprites", info["file"])).convert()
+        path = os.path.join(EXTRACTED, "sprites", info["file"])
+        if info.get("alpha"):
+            image = pygame.image.load(path).convert_alpha()
+        else:
+            image = pygame.image.load(path).convert()
         if info.get("yellow"):
             image = green_pixels_to_yellow(image)
         reg = (info.get("regX") or 0, info.get("regY") or 0)
@@ -322,7 +368,7 @@ class Game:
         if width and height and (width, height) != native and width > 0 and height > 0:
             image = pygame.transform.scale(image, (width, height))
             reg = (reg[0] * width / native[0], reg[1] * height / native[1])
-        if matte:
+        if matte and not info.get("alpha"):
             image.set_colorkey(WHITE)
         self.images[key] = (image, reg)
         return self.images[key]
@@ -361,7 +407,10 @@ class Game:
                 self.alive = False
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 if self.mode == "menu":
-                    self.alive = False
+                    if self.menu_page != "main":
+                        self.menu_page = "main"
+                    else:
+                        self.alive = False
                 else:
                     self.enter_menu()
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
@@ -372,26 +421,48 @@ class Game:
                 self.enter_menu()
             elif self.mode == "adventure" and not self.flourish:
                 self.handle_adventure_event(event)
-            elif self.mode == "fight" and not self.flourish and not self.battle_demo:
-                if event.type == pygame.MOUSEMOTION:
-                    self.on_mouse_move(to_play(event.pos))
-                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                    self.on_mouse_down(to_play(event.pos))
-                elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
-                    self.on_mouse_up(to_play(event.pos))
+            elif self.mode == "fight" and not self.flourish:
+                if self.pvp_battle:
+                    self.handle_pvp_event(event)
+                elif self.battle_demo and self.demo_join:
+                    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                        self.on_demo_mouse_down(to_play(event.pos))
+                    elif self.demo_join == "red" and self.demo_hero:
+                        if event.type == pygame.MOUSEMOTION:
+                            self.on_mouse_move(to_play(event.pos))
+                        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                            self.on_mouse_up(to_play(event.pos))
+                    elif self.demo_join == "green" and self.demo_hero:
+                        self.handle_demo_green_event(event)
+                elif not self.battle_demo:
+                    if event.type == pygame.MOUSEMOTION:
+                        self.on_mouse_move(to_play(event.pos))
+                    elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                        self.on_mouse_down(to_play(event.pos))
+                    elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                        self.on_mouse_up(to_play(event.pos))
 
     def enter_menu(self):
         self.mode = "menu"
+        self.menu_page = "main"
         self.flourish = None
         self.drag = None
         self.hover = None
         self.battle_demo = False
+        self.demo_join = None
+        self.demo_hero = None
+        self.pvp_battle = False
+        self.pvp_green_active = None
+        self.pvp_green_charge = False
         self.charge_held = False
+        self.charge_held_mouse = False
         self._init_adventure_state()
         pygame.display.set_caption(f"Snowcraft {VERSION}")
 
     def start_game(self):
         self.battle_demo = False
+        self.pvp_battle = False
+        self.demo_join = None
         self.flourish = None
         self.drag = None
         self.hover = None
@@ -407,9 +478,12 @@ class Game:
             self.score_acc = 0
             pygame.display.set_caption(f"Snowcraft {VERSION}")
 
-    def start_battle_demo(self):
-        """Skip the score intro — jump straight into a full AI vs AI brawl."""
+    def start_battle_demo(self, join=None):
+        """AI vs AI brawl. join=None spectate, or 'red'/'green' to control one kid."""
         self.battle_demo = True
+        self.pvp_battle = False
+        self.demo_join = join
+        self.demo_hero = None
         self.flourish = None
         self.drag = None
         self.hover = None
@@ -417,22 +491,59 @@ class Game:
         self.dead_reds = 0
         self.level_index = len(LEVELS) - 1
         self.frame_no = LEVELS[-1]["loop"]
+        self.menu_page = "main"
+        self.enter_fight()
+
+    def start_pvp_battle(self):
+        """Two humans: 6 greens (arrows+Space, fixed aim) vs 6 reds (mouse)."""
+        self.battle_demo = False
+        self.pvp_battle = True
+        self.demo_join = None
+        self.demo_hero = None
+        self.flourish = None
+        self.drag = None
+        self.hover = None
+        self.dead_greens = 0
+        self.dead_reds = 0
+        self.pvp_green_charge = False
+        self.level_index = len(LEVELS) - 1
+        self.frame_no = LEVELS[-1]["loop"]
+        self.menu_page = "main"
         self.enter_fight()
 
     def on_menu_click(self, pos):
         for name, rect in self.menu_rects.items():
             if not rect.collidepoint(pos):
                 continue
-            if name == "team_red":
-                self.player_team = "red"
-            elif name == "team_green":
-                self.player_team = "green"
-            elif name == "start":
-                self.start_game()
-            elif name == "battle_demo":
-                self.start_battle_demo()
-            elif name == "adventure":
-                self.start_adventure()
+            if self.menu_page == "main":
+                if name == "team_red":
+                    self.player_team = "red"
+                elif name == "team_green":
+                    self.player_team = "green"
+                elif name == "start":
+                    self.start_game()
+                elif name == "battle_demo":
+                    self.menu_page = "demo"
+                elif name == "adventure":
+                    self.menu_page = "adventure"
+                elif name == "pvp_battle":
+                    self.start_pvp_battle()
+            elif self.menu_page == "demo":
+                if name == "demo_spectate":
+                    self.start_battle_demo(None)
+                elif name == "demo_join_red":
+                    self.start_battle_demo("red")
+                elif name == "demo_join_green":
+                    self.start_battle_demo("green")
+                elif name == "back":
+                    self.menu_page = "main"
+            elif self.menu_page == "adventure":
+                if name == "adv_1p":
+                    self.start_adventure(coop=False)
+                elif name == "adv_2p":
+                    self.start_adventure(coop=True)
+                elif name == "back":
+                    self.menu_page = "main"
             return
 
     def restart(self):
@@ -468,8 +579,11 @@ class Game:
     def enter_fight(self):
         self.mode = "fight"
         level = LEVELS[min(self.level_index, len(LEVELS) - 1)]
-        if self.battle_demo:
-            pygame.display.set_caption(f"Snowcraft {VERSION} — battle demo")
+        if self.pvp_battle:
+            pygame.display.set_caption(f"Snowcraft {VERSION} — battle (PvP)")
+        elif self.battle_demo:
+            tag = f"join {self.demo_join}" if self.demo_join else "spectate"
+            pygame.display.set_caption(f"Snowcraft {VERSION} — battle demo ({tag})")
         else:
             side = "green" if self.player_team == "green" else "red"
             pygame.display.set_caption(
@@ -483,7 +597,7 @@ class Game:
             if self.mname(sprite["m"]) == "text":
                 continue
             self.actors[sprite["ch"]] = self.make_actor(sprite)
-        for channel in list(range(33, 35)) + list(range(40, 60)):
+        for channel in list(range(33, 36)) + list(range(40, 60)):
             self.actors.setdefault(channel, self.empty_actor(channel))
         self.greens = []
         self.reds = []
@@ -507,7 +621,28 @@ class Game:
                              direction=(-2, -1))
                 self.reds.append(actor)
 
-        if self.battle_demo:
+        if self.pvp_battle:
+            self.clear_score_fighters()
+            self.goal = PVP_SLOTS
+            while len(self.greens) < PVP_SLOTS:
+                self.spawn_fighter("green")
+            while len(self.reds) < PVP_SLOTS:
+                self.spawn_fighter("red")
+            for green in self.greens:
+                green.update(ai=False, move=0)
+                self.set_member(green, "G ready")
+            for red in self.reds:
+                red.update(ai=False, move=0)
+                self.set_member(red, "R ready")
+            self.layout_ai_side(self.greens, "left")
+            self.layout_ai_side(self.reds, "right", reds_low=True)
+            for unit in self.greens + self.reds:
+                unit["hit_limit"] = 3
+            self.pvp_green_active = self.greens[0] if self.greens else None
+            if self.pvp_green_active:
+                self.set_member(self.pvp_green_active, "G ready")
+            self.refresh_battle_select_ring(self.pvp_green_active)
+        elif self.battle_demo:
             # Blank score kids (and orphan shadows), then field two full AI armies.
             self.clear_score_fighters()
             self.goal = DEMO_ARMY
@@ -516,7 +651,13 @@ class Game:
             while len(self.reds) < DEMO_ARMY:
                 self.spawn_fighter("red")
             self.layout_ai_side(self.greens, "left")
-            self.layout_ai_side(self.reds, "right")
+            # Reds sit further down so the lines actually meet.
+            self.layout_ai_side(self.reds, "right", reds_low=True)
+            for unit in self.greens + self.reds:
+                unit["hit_limit"] = 3
+            # Claim happens on click — no pre-picked hero.
+            self.demo_hero = None
+            self.clear_battle_select_ring()
         elif self.player_team == "red":
             # You: 3 reds. AI: goal greens (spawn extras beyond the score).
             while len(self.greens) < self.goal:
@@ -539,6 +680,45 @@ class Game:
             actor.update(kind="ball", team="green" if channel < 50 else "red",
                          clock=self.ticks, range=0, vx=0, vy=0)
             self.balls.append(actor)
+
+    def claim_demo_unit(self, unit):
+        """Player touched a kid — it's theirs now; AI leaves it alone."""
+        if not unit or self.mname(unit["member"]) == "nothing":
+            return False
+        want = self.demo_join
+        if want == "red" and unit.get("team") != "red":
+            return False
+        if want == "green" and unit.get("team") != "green":
+            return False
+        if self.demo_hero and self.demo_hero is not unit:
+            self.demo_hero["ai"] = True
+            if self.mname(self.demo_hero["member"]) not in ("", "nothing"):
+                ready = "R ready" if self.demo_hero.get("team") == "red" else "G ready"
+                if self.demo_hero["member"] < self.player_hit_floor():
+                    self.set_member(self.demo_hero, ready)
+        self.demo_hero = unit
+        unit["ai"] = False
+        self.refresh_battle_select_ring(unit)
+        return True
+
+    def clear_battle_select_ring(self):
+        ring = self.actors.get(35)
+        if ring:
+            self.set_member(ring, "nothing")
+
+    def refresh_battle_select_ring(self, unit):
+        """Same cyan feet circle as classic R pop, for the active battle kid."""
+        ring = self.actors.get(35)
+        if not ring:
+            return
+        if not unit or self.mname(unit["member"]) == "nothing":
+            self.set_member(ring, "nothing")
+            return
+        self.set_member(ring, "select ring")
+        ring["x"] = unit["x"]
+        ring["y"] = unit["y"]
+        # Draw above army channels so the cyan ring stays visible.
+        ring["ch"] = 9999
 
     def clear_score_fighters(self):
         """Remove every score-placed kid so demo armies start clean."""
@@ -596,7 +776,7 @@ class Game:
             if self.mname(actor["member"]) == "shadow":
                 self.set_member(actor, "nothing")
 
-    def layout_ai_side(self, units, side):
+    def layout_ai_side(self, units, side, reds_low=False):
         """Staggered ranks in one half of the field so big waves stay readable."""
         n = len(units)
         if n == 0:
@@ -615,10 +795,15 @@ class Game:
         if side == "right":
             x_right = PLAY_W - 36
             x_left = int(PLAY_W * 0.55)
+            # Demo/PvP: park reds lower so they face greens instead of mirroring high.
+            if reds_low:
+                y_top, y_bot = int(PLAY_H * 0.48), PLAY_H - 28
+            else:
+                y_top, y_bot = 36, PLAY_H - 36
         else:
             x_left = 36
             x_right = int(PLAY_W * 0.45)
-        y_top, y_bot = 36, PLAY_H - 36
+            y_top, y_bot = 36, int(PLAY_H * 0.62)
         x_span = x_right - x_left
         y_span = y_bot - y_top
         for i, unit in enumerate(units):
@@ -639,6 +824,16 @@ class Game:
             unit["x"] = int(max(x_left, min(x_right, x)))
             unit["y"] = int(max(y_top, min(y_bot, y)))
             self.sync_shadow(unit)
+
+    def nearest_foe(self, unit):
+        foes = self.reds if unit.get("team") == "green" else self.greens
+        living = [f for f in foes if self.mname(f["member"]) != "nothing"]
+        if not living:
+            return None
+        return min(
+            living,
+            key=lambda f: (f["x"] - unit["x"]) ** 2 + (f["y"] - unit["y"]) ** 2,
+        )
 
     def spawn_fighter(self, team):
         """Extra AI kid when the score does not field enough for this level."""
@@ -713,16 +908,78 @@ class Game:
         return self.actors.get(actor["ch"] - 15)
 
     def player_units(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return self.reds
+        if self.battle_demo and self.demo_join == "green":
+            return [self.demo_hero] if self.demo_hero else []
         return self.reds if self.player_team == "red" else self.greens
 
     def ai_units(self):
         return self.greens if self.player_team == "red" else self.reds
 
+    def unit_under(self, pos):
+        found = None
+        floor = self.player_hit_floor()
+        units = self.player_units()
+        if self.battle_demo and self.demo_join == "red" and self.demo_hero:
+            units = [self.demo_hero]
+        for unit in units:
+            if unit["member"] >= floor:
+                continue
+            if self.mname(unit["member"]) == "nothing":
+                continue
+            rect = self.rect_of(unit)
+            if rect and rect.collidepoint(pos):
+                found = unit
+        return found
+
+    def demo_unit_under(self, pos):
+        units = self.reds if self.demo_join == "red" else self.greens
+        found = None
+        for unit in units:
+            if self.mname(unit["member"]) == "nothing":
+                continue
+            rect = self.rect_of(unit)
+            if rect and rect.collidepoint(pos):
+                found = unit
+        return found
+
+    def on_demo_mouse_down(self, pos):
+        unit = self.demo_unit_under(pos)
+        if not unit:
+            return
+        # First touch (or retouch) claims that kid from the AI.
+        if unit is not self.demo_hero:
+            self.claim_demo_unit(unit)
+            if self.demo_join == "green":
+                return
+        if self.demo_join != "red" or unit is not self.demo_hero:
+            return
+        if unit["member"] >= self.m_rhit:
+            return
+        self.drag = unit
+        unit["off"] = (pos[0] - unit["x"], pos[1] - unit["y"])
+        unit["power_time"] = self.ticks
+        unit["power"] = 0
+        self.set_member(unit, "R cock")
+        self.show_aim(unit, "R cock", "power 0")
+
     def green_is_ai(self):
-        return self.battle_demo or self.player_team != "green"
+        if self.pvp_battle:
+            return False
+        if self.battle_demo:
+            return True
+        return self.player_team != "green"
 
     def red_is_ai(self):
-        return self.battle_demo or self.player_team != "red"
+        if self.pvp_battle:
+            return False
+        if self.battle_demo:
+            return True
+        return self.player_team != "red"
+
+    def is_demo_hero(self, unit):
+        return self.battle_demo and self.demo_hero is not None and unit is self.demo_hero
 
     def sync_shadow(self, actor):
         shadow = self.shadow_of(actor)
@@ -756,10 +1013,22 @@ class Game:
             self.tick_green(green)
         for red in list(self.reds):
             self.tick_red(red)
-        if self.drag and not self.battle_demo:
+        if self.drag and (self.pvp_battle or not self.battle_demo or self.demo_join == "red"):
             self.drag_unit(self.drag, to_play(pygame.mouse.get_pos()))
+        if self.pvp_battle:
+            self.update_pvp_green()
+        elif self.battle_demo and self.demo_join == "green" and self.demo_hero:
+            self.update_demo_green()
+        if self.battle_demo and self.demo_hero:
+            self.refresh_battle_select_ring(self.demo_hero)
         for ball in self.balls:
             self.tick_ball(ball)
+        if self.pvp_battle:
+            if self.dead_greens >= self.goal:
+                self.begin_demo_end("red")
+            elif self.dead_reds >= self.goal:
+                self.begin_demo_end("green")
+            return
         if self.battle_demo:
             if self.dead_greens >= self.goal:
                 self.begin_demo_end("red")
@@ -795,7 +1064,11 @@ class Game:
         self.sync_shadow(green)
         green["clock"] = self.ticks
         name = self.logic_name(green["member"])
-        player = not self.green_is_ai()
+        if self.is_demo_hero(green) or (self.pvp_battle and green is self.pvp_green_active):
+            # Human-controlled green: only resolve hits / recover frames here.
+            player = True
+        else:
+            player = not self.green_is_ai()
         if self.mode == "adventure":
             self.tick_green_adventure(green, name)
             return
@@ -855,6 +1128,41 @@ class Game:
             if green["move"] == 0:
                 self.set_member(green, self.team_pose(green, "G ready"))
 
+    def resolve_red_hit(self, red):
+        """Classic: 2 hits kill. Battle / 1vs1: 3 hits like green (daze → knock → die)."""
+        red["hits"] = red.get("hits", 0) + 1
+        limit = red.get("hit_limit", 2)
+        if red["hits"] >= limit:
+            self.sound("Ahhhh!")
+            shadow = self.shadow_of(red)
+            if shadow:
+                shadow["x"] = red["x"]
+                shadow["y"] = red["y"]
+                self.set_member(shadow, "R dead")
+            self.set_member(red, "nothing")
+            self.hide_aim()
+            self.dead_reds += 1
+            if self.drag and self.drag["ch"] == red["ch"]:
+                self.drag = None
+            if self.demo_hero is red:
+                self.demo_hero = None
+                self.clear_battle_select_ring()
+            return
+        if red["hits"] == 1:
+            self.sound("bird_tweets")
+            self.set_member(red, "R daze1")
+            red["steps"] = 25
+            red["move"] = 3
+            return
+        # Intermediate knock (battle 3-hit only): fall briefly, then stand.
+        self.sound("Ahhhh!")
+        red["battle_getup"] = True
+        red["move"] = 14
+        self.set_member(red, "R hit2")
+        self.hide_aim()
+        if self.drag and self.drag["ch"] == red["ch"]:
+            self.drag = None
+
     def resolve_green_hit(self, green):
         green["hits"] += 1
         limit = green.get("hit_limit", 3)
@@ -876,6 +1184,13 @@ class Game:
                 self.adv_kills += 1
             if self.drag and self.drag["ch"] == green["ch"]:
                 self.drag = None
+            if self.demo_hero is green:
+                self.demo_hero = None
+                self.clear_battle_select_ring()
+            if self.pvp_green_active is green:
+                self.pvp_green_active = None
+                self.clear_battle_select_ring()
+                self.cycle_pvp_green(1)
         elif green["hits"] % 2 == 1:
             green["move"] = 10
             self.set_member(green, self.team_pose(green, "G ow"))
@@ -894,7 +1209,16 @@ class Game:
                 green["move"] = 5
             return
         self.set_member(green, self.team_pose(green, next_pose))
-        if self.mode != "adventure":
+        if self.battle_demo:
+            foe = self.nearest_foe(green)
+            if foe:
+                dx = foe["x"] - green["x"]
+                dy = foe["y"] - green["y"]
+                green["direction"] = (
+                    2 if dx >= 0 else -2,
+                    2 if dy >= 0 else -2,
+                )
+        elif self.mode != "adventure":
             if green["x"] < 40:
                 green["direction"] = (4, 1)
             if green["y"] < 40:
@@ -902,7 +1226,19 @@ class Game:
         green["x"] += green["direction"][0]
         green["y"] += green["direction"][1]
         if self.mode == "adventure":
+            green["x"] = max(40, min(ADV_WORLD_W - 40, green["x"]))
+            green["y"] = max(40, min(ADV_WORLD_H - 40, green["y"]))
             if green["move"] == 0:
+                self.set_member(green, self.team_pose(green, "G windup"))
+                green["move"] = 5
+            elif not self.sound_busy():
+                self.sound("step")
+            return
+        green["x"] = max(20, min(PLAY_W - 20, green["x"]))
+        green["y"] = max(20, min(PLAY_H - 20, green["y"]))
+        if self.battle_demo:
+            foe = self.nearest_foe(green)
+            if foe and (foe["x"] - green["x"]) ** 2 + (foe["y"] - green["y"]) ** 2 < 110 ** 2:
                 self.set_member(green, self.team_pose(green, "G windup"))
                 green["move"] = 5
             elif not self.sound_busy():
@@ -921,15 +1257,31 @@ class Game:
         power = random.randint(1, 4) + 4
         self.set_member(green, self.team_pose(green, "G toss"))
         green["move"] = 5
-        if self.mode == "adventure" and self.hero:
-            dx = self.hero["x"] - green["x"]
-            dy = self.hero["y"] - green["y"]
-            length = max(1.0, (dx * dx + dy * dy) ** 0.5)
-            vx = int(dx / length * (12 + power * 0.8))
-            vy = int(dy / length * (12 + power * 0.8))
-            self.launch(slot, green["x"], green["y"], power, vx, vy)
-        else:
-            self.launch(slot, green["x"], green["y"], power, 20, 10)
+        if self.mode == "adventure":
+            targets = [u for u in self.reds if u.get("hero") and self.mname(u["member"]) != "nothing"]
+            target = min(
+                targets,
+                key=lambda h: (h["x"] - green["x"]) ** 2 + (h["y"] - green["y"]) ** 2,
+            ) if targets else self.hero
+            if target:
+                dx = target["x"] - green["x"]
+                dy = target["y"] - green["y"]
+                length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+                vx = int(dx / length * (12 + power * 0.8))
+                vy = int(dy / length * (12 + power * 0.8))
+                self.launch(slot, green["x"], green["y"], power, vx, vy)
+                return
+        if self.battle_demo:
+            foe = self.nearest_foe(green)
+            if foe:
+                dx = foe["x"] - green["x"]
+                dy = foe["y"] - green["y"]
+                length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+                vx = int(dx / length * (14 + power))
+                vy = int(dy / length * (10 + power * 0.6))
+                self.launch(slot, green["x"], green["y"], power, vx, vy)
+                return
+        self.launch(slot, green["x"], green["y"], power, 20, 10)
 
     def tick_red(self, red):
         if self.mname(red["member"]) == "nothing":
@@ -941,37 +1293,26 @@ class Game:
         self.sync_shadow(red)
         red["clock"] = self.ticks
         name = self.mname(red["member"])
-        ai = self.red_is_ai() and not (self.mode == "adventure" and red is self.hero)
+        ai = (
+            self.red_is_ai()
+            and not self.is_demo_hero(red)
+            and not (self.mode == "adventure" and red.get("hero"))
+            and not self.pvp_battle
+        )
         if name == "R hit":
             self.set_member(red, "R hit2")
         elif name == "R hit2":
-            if red.get("adventure_getup"):
+            if red.get("adventure_getup") or red.get("battle_getup"):
                 if red["move"] == 0:
                     red["adventure_getup"] = False
+                    red["battle_getup"] = False
                     self.set_member(red, "R ready")
                 return
             if red["move"] == 0:
-                if self.mode == "adventure" and red is self.hero:
+                if self.mode == "adventure" and red.get("hero"):
                     self.resolve_hero_hit(red)
                 else:
-                    red["hits"] += 1
-                    if red["hits"] >= 2:
-                        self.sound("Ahhhh!")
-                        shadow = self.shadow_of(red)
-                        if shadow:
-                            shadow["x"] = red["x"]
-                            shadow["y"] = red["y"]
-                            self.set_member(shadow, "R dead")
-                        self.set_member(red, "nothing")
-                        self.hide_aim()
-                        self.dead_reds += 1
-                        if self.drag and self.drag["ch"] == red["ch"]:
-                            self.drag = None
-                    else:
-                        self.sound("bird_tweets")
-                        self.set_member(red, "R daze1")
-                        red["steps"] = 25
-                        red["move"] = 3
+                    self.resolve_red_hit(red)
         elif name == "R daze1":
             self.set_member(red, "R daze2")
         elif name == "R daze2":
@@ -1009,14 +1350,34 @@ class Game:
             return
         nxt = "R Auto walk_2" if self.mname(red["member"]) == "R Auto walk_1" else "R Auto walk_1"
         self.set_member(red, nxt)
-        if red["x"] > PLAY_W - 40:
-            red["direction"] = (-4, -1)
-        if red["y"] > PLAY_H - 40:
-            red["direction"] = (-1, -4)
-        if red["y"] < 40:
-            red["direction"] = (-1, 4)
+        if self.battle_demo:
+            foe = self.nearest_foe(red)
+            if foe:
+                dx = foe["x"] - red["x"]
+                dy = foe["y"] - red["y"]
+                red["direction"] = (
+                    -2 if dx < 0 else 2,
+                    -2 if dy < 0 else 2,
+                )
+        else:
+            if red["x"] > PLAY_W - 40:
+                red["direction"] = (-4, -1)
+            if red["y"] > PLAY_H - 40:
+                red["direction"] = (-1, -4)
+            if red["y"] < 40:
+                red["direction"] = (-1, 4)
         red["x"] += red["direction"][0]
         red["y"] += red["direction"][1]
+        red["x"] = max(20, min(PLAY_W - 20, red["x"]))
+        red["y"] = max(20, min(PLAY_H - 20, red["y"]))
+        if self.battle_demo:
+            foe = self.nearest_foe(red)
+            if foe and (foe["x"] - red["x"]) ** 2 + (foe["y"] - red["y"]) ** 2 < 110 ** 2:
+                self.set_member(red, "R cock")
+                red["move"] = random.randint(1, 10) + 5
+            elif not self.sound_busy():
+                self.sound("step")
+            return
         if red["x"] < front_line(red["y"]):
             self.set_member(red, "R cock")
             red["move"] = random.randint(1, 10) + 5
@@ -1030,6 +1391,16 @@ class Game:
         power = random.randint(1, 4) + 4
         self.set_member(red, "R toss")
         red["move"] = 5
+        if self.battle_demo:
+            foe = self.nearest_foe(red)
+            if foe:
+                dx = foe["x"] - red["x"]
+                dy = foe["y"] - red["y"]
+                length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+                vx = int(dx / length * (14 + power))
+                vy = int(dy / length * (10 + power * 0.6))
+                self.launch(slot, red["x"], red["y"], power, vx, vy)
+                return
         self.launch(slot, red["x"], red["y"], power, -20, -10)
 
     def tick_ball(self, ball):
@@ -1088,17 +1459,23 @@ class Game:
         if not mine:
             return
         for target in targets:
-            if self.mode == "adventure" and target is self.hero and self.ticks < self.invuln_until:
-                continue
+            if self.mode == "adventure" and target.get("hero"):
+                if target is self.hero_mouse and self.ticks < self.invuln_until_mouse:
+                    continue
+                if target is not self.hero_mouse and self.ticks < self.invuln_until:
+                    continue
             rect = self.rect_of(target)
             if rect and mine.colliderect(rect):
                 if ball["ch"] >= 50:
                     self.set_member(target, self.team_pose(target, "G Hit"))
                 else:
                     self.set_member(target, "R hit")
-                    if self.mode == "adventure" and target is self.hero:
-                        self.charge_held = False
-                        self.hide_aim()
+                    if self.mode == "adventure" and target.get("hero"):
+                        if target is self.hero_mouse:
+                            self.charge_held_mouse = False
+                        else:
+                            self.charge_held = False
+                            self.hide_aim()
                 self.hide_aim()
                 if self.drag and self.drag["ch"] == target["ch"]:
                     self.drag = None
@@ -1123,31 +1500,30 @@ class Game:
         ball["clock"] = self.ticks
 
     def player_hit_floor(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return self.m_rhit
+        if self.battle_demo and self.demo_join == "green":
+            return self.m_ghit
         return self.m_rhit if self.player_team == "red" else self.m_ghit
 
-    def unit_under(self, pos):
-        found = None
-        floor = self.player_hit_floor()
-        for unit in self.player_units():
-            if unit["member"] >= floor:
-                continue
-            if self.mname(unit["member"]) == "nothing":
-                continue
-            rect = self.rect_of(unit)
-            if rect and rect.collidepoint(pos):
-                found = unit
-        return found
-
     def ready_pose(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return "R ready"
         return "R ready" if self.player_team == "red" else "G ready"
 
     def hover_pose(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return "R pop"
         return "R pop" if self.player_team == "red" else "G ready"
 
     def cock_pose(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return "R cock"
         return "R cock" if self.player_team == "red" else "G cock"
 
     def toss_pose(self):
+        if self.pvp_battle or (self.battle_demo and self.demo_join == "red"):
+            return "R toss"
         return "R toss" if self.player_team == "red" else "G toss"
 
     def on_mouse_move(self, pos):
@@ -1186,7 +1562,12 @@ class Game:
         self.drag_unit(unit, pos)
         if unit["member"] >= self.player_hit_floor():
             return
-        if self.player_team == "red":
+        controlling_red = (
+            self.pvp_battle
+            or (self.battle_demo and self.demo_join == "red")
+            or self.player_team == "red"
+        )
+        if controlling_red:
             slot = self.free_ball(50, 59)
             vx, vy = -20, -10
         else:
@@ -1207,7 +1588,12 @@ class Game:
         unit["x"] = pos[0] - off[0]
         unit["y"] = pos[1] - off[1]
         limit = front_line(unit["y"])
-        if self.player_team == "red":
+        controlling_red = (
+            self.pvp_battle
+            or (self.battle_demo and self.demo_join == "red")
+            or self.player_team == "red"
+        )
+        if controlling_red:
             if unit["x"] < limit:
                 unit["x"] = limit
         else:
@@ -1223,10 +1609,14 @@ class Game:
     def show_aim(self, unit, pose, meter):
         overlay = self.actors.get(33)
         meter_actor = self.actors.get(34)
-        if overlay and pose:
-            self.set_member(overlay, pose)
-            overlay["x"] = unit["x"]
-            overlay["y"] = unit["y"]
+        if overlay:
+            # Adventure already draws the hero — pose overlay would double him.
+            if self.mode == "adventure" or not pose:
+                self.set_member(overlay, "nothing")
+            else:
+                self.set_member(overlay, pose)
+                overlay["x"] = unit["x"]
+                overlay["y"] = unit["y"]
         if meter_actor:
             if meter:
                 self.set_member(meter_actor, meter)
@@ -1354,34 +1744,11 @@ class Game:
 
     def draw_menu(self):
         title_font = pygame.font.SysFont("sans", 64, bold=True)
-        body = pygame.font.SysFont("sans", 28)
+        body = pygame.font.SysFont("sans", 26)
         small = pygame.font.SysFont("sans", 20)
         cx, cy = STAGE_W // 2, STAGE_H // 2
         title = title_font.render("Snowcraft", True, INK)
-        self.screen.blit(title, title.get_rect(center=(cx, cy - 200)))
-        sub = small.render("Pick a side", True, MENU_ACCENT)
-        self.screen.blit(sub, sub.get_rect(center=(cx, cy - 140)))
-
-        btn_w, btn_h = 320, 64
-        gap = 36
-        red_rect = pygame.Rect(0, 0, btn_w, btn_h)
-        red_rect.center = (cx - btn_w // 2 - gap // 2, cy - 60)
-        green_rect = pygame.Rect(0, 0, btn_w, btn_h)
-        green_rect.center = (cx + btn_w // 2 + gap // 2, cy - 60)
-        start_rect = pygame.Rect(0, 0, 220, 52)
-        start_rect.center = (cx, cy + 20)
-        demo_rect = pygame.Rect(0, 0, 260, 48)
-        demo_rect.center = (cx - 150, cy + 90)
-        adv_rect = pygame.Rect(0, 0, 260, 48)
-        adv_rect.center = (cx + 150, cy + 90)
-
-        self.menu_rects = {
-            "team_red": red_rect,
-            "team_green": green_rect,
-            "start": start_rect,
-            "battle_demo": demo_rect,
-            "adventure": adv_rect,
-        }
+        self.screen.blit(title, title.get_rect(center=(cx, cy - 220)))
 
         def paint_btn(rect, label, selected, fill):
             pygame.draw.rect(self.screen, fill, rect, border_radius=8)
@@ -1391,27 +1758,84 @@ class Game:
             text = body.render(label, True, INK)
             self.screen.blit(text, text.get_rect(center=rect.center))
 
-        paint_btn(
-            red_rect,
-            "Play as Red (default)",
-            self.player_team == "red",
-            (235, 210, 210),
-        )
-        paint_btn(
-            green_rect,
-            "Play as Green",
-            self.player_team == "green",
-            (210, 235, 210),
-        )
-        paint_btn(start_rect, "Start", False, WHITE)
-        paint_btn(demo_rect, "Battle Demo", False, (230, 236, 242))
-        paint_btn(adv_rect, "Adventure", False, (242, 230, 210))
+        def paint_tip(text, center):
+            label = small.render(text, True, MENU_ACCENT)
+            rect = label.get_rect(center=center)
+            pad = rect.inflate(16, 8)
+            pygame.draw.rect(self.screen, WHITE, pad, border_radius=6)
+            self.screen.blit(label, rect)
 
-        hint = "Arrows + Space in Adventure · Demo is AI vs AI"
-        if self.cheat_last:
-            hint += "  ·  -c: last level"
-        tip = small.render(hint, True, MENU_ACCENT)
-        self.screen.blit(tip, tip.get_rect(center=(cx, cy + 160)))
+        self.menu_rects = {}
+        if self.menu_page == "main":
+            paint_tip("Pick a side for classic Start", (cx, cy - 155))
+            btn_w, btn_h = 320, 58
+            gap = 36
+            red_rect = pygame.Rect(0, 0, btn_w, btn_h)
+            red_rect.center = (cx - btn_w // 2 - gap // 2, cy - 80)
+            green_rect = pygame.Rect(0, 0, btn_w, btn_h)
+            green_rect.center = (cx + btn_w // 2 + gap // 2, cy - 80)
+            start_rect = pygame.Rect(0, 0, 200, 48)
+            start_rect.center = (cx, cy - 5)
+            demo_rect = pygame.Rect(0, 0, 240, 46)
+            demo_rect.center = (cx - 260, cy + 70)
+            pvp_rect = pygame.Rect(0, 0, 240, 46)
+            pvp_rect.center = (cx, cy + 70)
+            adv_rect = pygame.Rect(0, 0, 240, 46)
+            adv_rect.center = (cx + 260, cy + 70)
+            self.menu_rects = {
+                "team_red": red_rect,
+                "team_green": green_rect,
+                "start": start_rect,
+                "battle_demo": demo_rect,
+                "pvp_battle": pvp_rect,
+                "adventure": adv_rect,
+            }
+            paint_btn(red_rect, "Play as Red (default)", self.player_team == "red", (235, 210, 210))
+            paint_btn(green_rect, "Play as Green", self.player_team == "green", (210, 235, 210))
+            paint_btn(start_rect, "Start", False, WHITE)
+            paint_btn(demo_rect, "Battle", False, (230, 236, 242))
+            paint_btn(pvp_rect, "1vs1", False, (236, 230, 242))
+            paint_btn(adv_rect, "Adventure", False, (242, 230, 210))
+            hint = "Battle · 1vs1 · Adventure"
+            if self.cheat_last:
+                hint += "  ·  -c: last level"
+            paint_tip(hint, (cx, cy + 145))
+        elif self.menu_page == "demo":
+            paint_tip("Battle — AI armies (click a kid to claim them)", (cx, cy - 120))
+            a = pygame.Rect(0, 0, 280, 52)
+            a.center = (cx, cy - 40)
+            b = pygame.Rect(0, 0, 280, 52)
+            b.center = (cx, cy + 30)
+            c = pygame.Rect(0, 0, 280, 52)
+            c.center = (cx, cy + 100)
+            back = pygame.Rect(0, 0, 180, 44)
+            back.center = (cx, cy + 175)
+            self.menu_rects = {
+                "demo_spectate": a,
+                "demo_join_red": b,
+                "demo_join_green": c,
+                "back": back,
+            }
+            paint_btn(a, "Spectate (AI vs AI)", False, WHITE)
+            paint_btn(b, "Join as Red (mouse)", False, (235, 210, 210))
+            paint_btn(c, "Join as Green (click + arrows)", False, (210, 235, 210))
+            paint_btn(back, "Back", False, (230, 236, 242))
+        elif self.menu_page == "adventure":
+            paint_tip("Adventure — trek to the upper-left", (cx, cy - 100))
+            a = pygame.Rect(0, 0, 320, 56)
+            a.center = (cx, cy - 20)
+            b = pygame.Rect(0, 0, 320, 56)
+            b.center = (cx, cy + 55)
+            back = pygame.Rect(0, 0, 180, 44)
+            back.center = (cx, cy + 140)
+            self.menu_rects = {"adv_1p": a, "adv_2p": b, "back": back}
+            paint_btn(a, "1 Player", False, WHITE)
+            paint_btn(b, "2 Players (coop)", False, (242, 230, 210))
+            paint_btn(back, "Back", False, (230, 236, 242))
+            paint_tip(
+                "Coop: keys aim · mouse click-drags kid (throw fixed UL)",
+                (cx, cy + 200),
+            )
 
     def draw_prompt(self, text):
         font = pygame.font.SysFont("sans", 18)
@@ -1422,35 +1846,226 @@ class Game:
         pygame.draw.rect(self.screen, WHITE, pad)
         self.screen.blit(label, rect)
 
+    # --- PvP Battle + demo join controls --------------------------------
+
+    def handle_pvp_event(self, event):
+        if event.type == pygame.MOUSEMOTION:
+            self.on_mouse_move(to_play(event.pos))
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            self.on_mouse_down(to_play(event.pos))
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+            self.on_mouse_up(to_play(event.pos))
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_PAGEDOWN:
+                self.cycle_pvp_green(1)
+            elif event.key == pygame.K_PAGEUP:
+                self.cycle_pvp_green(-1)
+            elif event.key == pygame.K_SPACE:
+                green = self.pvp_green_active
+                if not green or self.mname(green["member"]) == "nothing":
+                    return
+                if self.logic_name(green["member"]).startswith("G Hit"):
+                    return
+                self.pvp_green_charge = True
+                self.pvp_green_charge_start = self.ticks
+                green["power"] = 0
+                self.set_member(green, "G cock")
+        elif event.type == pygame.KEYUP and event.key == pygame.K_SPACE:
+            if not self.pvp_green_charge:
+                return
+            self.pvp_green_charge = False
+            self.pvp_green_throw()
+
+    def cycle_pvp_green(self, step):
+        living = [g for g in self.greens if self.mname(g["member"]) != "nothing"]
+        if not living:
+            self.pvp_green_active = None
+            self.clear_battle_select_ring()
+            return
+        if self.pvp_green_active not in living:
+            self.pvp_green_active = living[0]
+        else:
+            idx = living.index(self.pvp_green_active)
+            self.pvp_green_active = living[(idx + step) % len(living)]
+        self.pvp_green_charge = False
+        self.refresh_battle_select_ring(self.pvp_green_active)
+
+    def update_pvp_green(self):
+        green = self.pvp_green_active
+        if not green or self.mname(green["member"]) == "nothing":
+            self.cycle_pvp_green(1)
+            green = self.pvp_green_active
+            if not green:
+                self.clear_battle_select_ring()
+                return
+        name = self.logic_name(green["member"])
+        stunned = name.startswith("G Hit") or name in ("G ow", "G down", "G recover")
+        keys = pygame.key.get_pressed()
+        dx = dy = 0.0
+        if not stunned:
+            if keys[pygame.K_LEFT]:
+                dx -= 1
+            if keys[pygame.K_RIGHT]:
+                dx += 1
+            if keys[pygame.K_UP]:
+                dy -= 1
+            if keys[pygame.K_DOWN]:
+                dy += 1
+        if dx or dy:
+            length = (dx * dx + dy * dy) ** 0.5
+            dx, dy = dx / length, dy / length
+            green["x"] = max(40, min(int(PLAY_W * 0.48), green["x"] + dx * ADV_SPEED))
+            green["y"] = max(16, min(PLAY_H - 16, green["y"] + dy * ADV_SPEED))
+            self.sync_shadow(green)
+            # Keep cock pose while charging; only animate walk when not loading.
+            if not self.pvp_green_charge and name in (
+                "G ready", "G Walk H1", "G Walk H2", "G Walk V1", "G Walk V2"
+            ):
+                step = "G Walk V2" if name == "G Walk V1" else "G Walk V1"
+                if self.ticks % 8 == 0:
+                    self.set_member(green, step)
+        elif not self.pvp_green_charge and name.startswith("G Walk"):
+            self.set_member(green, "G ready")
+        if self.pvp_green_charge and not stunned:
+            held = max(0, (self.ticks - self.pvp_green_charge_start) // 5)
+            green["power"] = min(8, held)
+            self.set_member(green, "G cock")
+        self.refresh_battle_select_ring(green)
+
+    def pvp_green_throw(self):
+        green = self.pvp_green_active
+        if not green or self.mname(green["member"]) == "nothing":
+            return
+        slot = self.free_ball(40, 49)
+        if slot is None:
+            self.set_member(green, "G ready")
+            self.refresh_battle_select_ring(green)
+            return
+        power = green.get("power", 0)
+        self.set_member(green, "G toss")
+        green["move"] = 4
+        # Classic green direction: bottom-right.
+        self.launch(slot, green["x"], green["y"], power, 20, 10)
+        self.refresh_battle_select_ring(green)
+
+    def handle_demo_green_event(self, event):
+        green = self.demo_hero
+        if not green:
+            return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            if self.mname(green["member"]) == "nothing":
+                return
+            if self.logic_name(green["member"]).startswith("G Hit"):
+                return
+            self.pvp_green_charge = True
+            self.pvp_green_charge_start = self.ticks
+            green["power"] = 0
+            self.set_member(green, "G cock")
+        elif event.type == pygame.KEYUP and event.key == pygame.K_SPACE:
+            if not self.pvp_green_charge:
+                return
+            self.pvp_green_charge = False
+            self.demo_green_throw()
+
+    def update_demo_green(self):
+        green = self.demo_hero
+        if not green or self.mname(green["member"]) == "nothing":
+            self.clear_battle_select_ring()
+            return
+        name = self.logic_name(green["member"])
+        stunned = name.startswith("G Hit") or name in ("G ow", "G down", "G recover")
+        keys = pygame.key.get_pressed()
+        dx = dy = 0.0
+        if not stunned:
+            if keys[pygame.K_LEFT]:
+                dx -= 1
+            if keys[pygame.K_RIGHT]:
+                dx += 1
+            if keys[pygame.K_UP]:
+                dy -= 1
+            if keys[pygame.K_DOWN]:
+                dy += 1
+        if dx or dy:
+            length = (dx * dx + dy * dy) ** 0.5
+            dx, dy = dx / length, dy / length
+            green["x"] = max(20, min(PLAY_W - 20, green["x"] + dx * ADV_SPEED))
+            green["y"] = max(20, min(PLAY_H - 20, green["y"] + dy * ADV_SPEED))
+            self.sync_shadow(green)
+        if self.pvp_green_charge and not stunned:
+            held = max(0, (self.ticks - self.pvp_green_charge_start) // 5)
+            green["power"] = min(8, held)
+            self.set_member(green, "G cock")
+        self.refresh_battle_select_ring(green)
+
+    def demo_green_throw(self):
+        green = self.demo_hero
+        if not green or self.mname(green["member"]) == "nothing":
+            return
+        slot = self.free_ball(40, 49)
+        if slot is None:
+            self.set_member(green, "G ready")
+            return
+        power = green.get("power", 0)
+        self.set_member(green, "G toss")
+        green["move"] = 4
+        foe = self.nearest_foe(green)
+        if foe:
+            dx = foe["x"] - green["x"]
+            dy = foe["y"] - green["y"]
+            length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+            vx = int(dx / length * (14 + power))
+            vy = int(dy / length * (10 + power * 0.6))
+            self.launch(slot, green["x"], green["y"], power, vx, vy)
+        else:
+            self.launch(slot, green["x"], green["y"], power, 20, 10)
+
     # --- Adventure mode -------------------------------------------------
 
-    def start_adventure(self):
+    def start_adventure(self, coop=False):
         self.battle_demo = False
+        self.pvp_battle = False
         self.player_team = "red"
+        self.adv_coop = coop
         self.flourish = None
         self.drag = None
         self.hover = None
         self.charge_held = False
+        self.charge_held_mouse = False
         self.lives = ADV_LIVES
+        self.lives_kb = ADV_LIVES
+        self.lives_mouse = ADV_LIVES
         self.adv_kills = 0
         self.adv_won = False
         self.invuln_until = 0
+        self.invuln_until_mouse = 0
         self.facing = (-1.0, -0.5)
+        self.facing_mouse = (-1.0, -0.5)
         self.mode = "adventure"
-        pygame.display.set_caption(f"Snowcraft {VERSION} — adventure")
+        tag = "coop" if coop else "solo"
+        pygame.display.set_caption(f"Snowcraft {VERSION} — adventure ({tag})")
         self.actors = {}
         self.next_channel = 200
-        for channel in list(range(33, 35)) + list(range(40, 60)):
+        self.demo_hero = None
+        self.pvp_green_active = None
+        for channel in list(range(33, 36)) + list(range(40, 60)):
             self.actors[channel] = self.empty_actor(channel)
         self.greens = []
         self.reds = []
         self.balls = []
         self.dead_greens = 0
         self.dead_reds = 0
-        # Hero starts bottom-right; path runs toward upper-left.
+        # Keyboard hero (aims). Optional mouse hero (fixed upper-left throws).
         hx, hy = ADV_WORLD_W - 160, ADV_WORLD_H - 140
         self.hero = self.spawn_adventure_unit("red", hx, hy, hero=True)
+        self.hero["control"] = "kb"
         self.reds = [self.hero]
+        self.hero_mouse = None
+        if coop:
+            self.hero_mouse = self.spawn_adventure_unit(
+                "red", hx + 50, hy + 30, hero=True
+            )
+            self.hero_mouse["control"] = "mouse"
+            self.reds.append(self.hero_mouse)
         vw, vh = ADV_VIEW_W / ADV_ZOOM, ADV_VIEW_H / ADV_ZOOM
         self.cam_x = self.hero["x"] - vw / 2
         self.cam_y = self.hero["y"] - vh / 2
@@ -1513,27 +2128,52 @@ class Game:
         return fighter
 
     def handle_adventure_event(self, event):
+        # Keyboard hero: Space charge (can aim via movement).
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            if not self.hero or self.mname(self.hero["member"]) == "nothing":
+            hero = self.hero
+            if not hero or self.mname(hero["member"]) == "nothing":
                 return
-            name = self.mname(self.hero["member"])
+            name = self.mname(hero["member"])
             if name.startswith("R hit") or name.startswith("R daze"):
                 return
-            if self.hero.get("adventure_getup"):
+            if hero.get("adventure_getup"):
                 return
             self.charge_held = True
             self.charge_start = self.ticks
-            self.hero["power"] = 0
-            self.set_member(self.hero, "R cock")
-            self.show_aim(self.hero, "R cock", "power 0")
+            hero["power"] = 0
+            self.set_member(hero, "R cock")
+            self.show_aim(hero, "R cock", "power 0")
         elif event.type == pygame.KEYUP and event.key == pygame.K_SPACE:
             if not self.charge_held:
                 return
             self.charge_held = False
-            self.adventure_throw()
+            self.adventure_throw(self.hero, aim=True)
+        # Mouse hero (coop): classic click-drag on the kid; release throws (fixed UL).
+        if self.adv_coop and self.hero_mouse:
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                hero = self.hero_mouse
+                if not hero or self.mname(hero["member"]) == "nothing":
+                    return
+                name = self.mname(hero["member"])
+                if name.startswith("R hit") or name.startswith("R daze"):
+                    return
+                if hero.get("adventure_getup"):
+                    return
+                if not self.adventure_mouse_hero_hit(event.pos):
+                    return
+                wx, wy = self.screen_to_world(event.pos)
+                hero["off"] = (wx - hero["x"], wy - hero["y"])
+                self.charge_held_mouse = True
+                self.charge_start_mouse = self.ticks
+                hero["power"] = 0
+                self.set_member(hero, "R cock")
+            elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                if not self.charge_held_mouse:
+                    return
+                self.charge_held_mouse = False
+                self.adventure_throw(self.hero_mouse, aim=False)
 
-    def adventure_throw(self):
-        hero = self.hero
+    def adventure_throw(self, hero, aim=True):
         if not hero or self.mname(hero["member"]) == "nothing":
             self.hide_aim()
             return
@@ -1546,18 +2186,22 @@ class Game:
             self.hide_aim()
             return
         power = hero.get("power", 0)
-        fx, fy = self.facing
-        length = max(0.15, (fx * fx + fy * fy) ** 0.5)
-        fx, fy = fx / length, fy / length
-        speed = 10 + power
-        vx = int(round(fx * speed * 1.4))
-        vy = int(round(fy * speed))
-        if vx == 0 and vy == 0:
-            vx, vy = -14, -7
+        if aim:
+            fx, fy = self.facing
+            length = max(0.15, (fx * fx + fy * fy) ** 0.5)
+            fx, fy = fx / length, fy / length
+            speed = 10 + power
+            vx = int(round(fx * speed * 1.4))
+            vy = int(round(fy * speed))
+            if vx == 0 and vy == 0:
+                vx, vy = -14, -7
+        else:
+            # Fixed classic red direction: top-left.
+            vx, vy = -20, -10
         self.set_member(hero, "R toss")
         hero["move"] = 4
-        self.show_aim(hero, "R toss", None)
         self.launch(slot, hero["x"], hero["y"], power, vx, vy)
+        self.hide_aim()
 
     def resolve_hero_hit(self, red):
         red["hits"] = red.get("hits", 0) + 1
@@ -1568,34 +2212,59 @@ class Game:
             red["move"] = 3
             return
         self.sound("Ahhhh!")
-        self.lives -= 1
         red["hits"] = 0
-        self.charge_held = False
-        self.hide_aim()
-        self.invuln_until = self.ticks + TICK_HZ
-        if self.lives <= 0:
+        is_mouse = red is self.hero_mouse
+        if is_mouse:
+            self.lives_mouse -= 1
+            self.charge_held_mouse = False
+            self.invuln_until_mouse = self.ticks + TICK_HZ
+            lives_left = self.lives_mouse
+        else:
+            self.lives -= 1
+            self.lives_kb = self.lives
+            self.charge_held = False
+            self.hide_aim()
+            self.invuln_until = self.ticks + TICK_HZ
+            lives_left = self.lives
+        if lives_left <= 0:
             shadow = self.shadow_of(red)
             if shadow:
                 shadow["x"] = red["x"]
                 shadow["y"] = red["y"]
                 self.set_member(shadow, "R dead")
             self.set_member(red, "nothing")
-            self.begin_adventure_end(False)
+            living = [
+                u for u in self.reds
+                if u.get("hero") and self.mname(u["member"]) != "nothing"
+            ]
+            if not living:
+                self.begin_adventure_end(False)
             return
         red["adventure_getup"] = True
         red["move"] = 8
         self.set_member(red, "R hit2")
 
+    def adventure_heroes_alive(self):
+        return [
+            u for u in self.reds
+            if u.get("hero") and self.mname(u["member"]) != "nothing"
+        ]
+
     def tick_green_adventure(self, green, name):
         if name == "G ready":
-            if not self.hero or self.mname(self.hero["member"]) == "nothing":
+            heroes = self.adventure_heroes_alive()
+            if not heroes:
                 return
+            target = min(
+                heroes,
+                key=lambda h: (h["x"] - green["x"]) ** 2 + (h["y"] - green["y"]) ** 2,
+            )
             roll = random.randint(1, 10)
             if roll <= 4:
                 green["move"] = random.randint(8, 20)
                 self.set_member(green, self.team_pose(green, "G Walk V1"))
-                dx = self.hero["x"] - green["x"]
-                dy = self.hero["y"] - green["y"]
+                dx = target["x"] - green["x"]
+                dy = target["y"] - green["y"]
                 green["direction"] = (
                     2 if dx >= 0 else -2,
                     1 if dy >= 0 else -1,
@@ -1659,14 +2328,22 @@ class Game:
             self.tick_red(red)
         for ball in self.balls:
             self.tick_ball(ball)
-        if self.hero:
+        heroes = self.adventure_heroes_alive()
+        if heroes:
+            cx = sum(h["x"] for h in heroes) / len(heroes)
+            cy = sum(h["y"] for h in heroes) / len(heroes)
             vw, vh = ADV_VIEW_W / ADV_ZOOM, ADV_VIEW_H / ADV_ZOOM
-            self.cam_x = max(0, min(ADV_WORLD_W - vw, self.hero["x"] - vw / 2))
-            self.cam_y = max(0, min(ADV_WORLD_H - vh, self.hero["y"] - vh / 2))
+            self.cam_x = max(0, min(ADV_WORLD_W - vw, cx - vw / 2))
+            self.cam_y = max(0, min(ADV_WORLD_H - vh, cy - vh / 2))
         if self.adv_kills >= self.adv_goal and self.adv_goal > 0:
             self.begin_adventure_end(True)
 
     def update_adventure_player(self):
+        self._update_kb_hero()
+        if self.adv_coop:
+            self._update_mouse_hero()
+
+    def _update_kb_hero(self):
         hero = self.hero
         if not hero or self.mname(hero["member"]) == "nothing":
             return
@@ -1679,13 +2356,13 @@ class Game:
         keys = pygame.key.get_pressed()
         dx = dy = 0.0
         if not stunned:
-            if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            if keys[pygame.K_LEFT]:
                 dx -= 1
-            if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            if keys[pygame.K_RIGHT]:
                 dx += 1
-            if keys[pygame.K_UP] or keys[pygame.K_w]:
+            if keys[pygame.K_UP]:
                 dy -= 1
-            if keys[pygame.K_DOWN] or keys[pygame.K_s]:
+            if keys[pygame.K_DOWN]:
                 dy += 1
         if dx or dy:
             length = (dx * dx + dy * dy) ** 0.5
@@ -1709,19 +2386,73 @@ class Game:
             self.show_aim(hero, "R cock", f"power {hero['power']}")
             self.sync_shadow(hero)
 
+    def screen_to_world(self, pos):
+        mx, my = pos
+        wx = (mx - ADV_ORIGIN_X) / ADV_ZOOM + self.cam_x
+        wy = (my - ADV_ORIGIN_Y) / ADV_ZOOM + self.cam_y
+        return wx, wy
+
+    def adventure_mouse_hero_hit(self, screen_pos):
+        """True if the screen click lands on the coop mouse hero sprite."""
+        hero = self.hero_mouse
+        if not hero or self.mname(hero["member"]) == "nothing":
+            return False
+        drawn = self.adventure_surface(
+            hero["member"], hero.get("w") or 0, hero.get("h") or 0, False
+        )
+        if not drawn:
+            return False
+        image, reg = drawn
+        sx, sy = self.world_to_screen(hero["x"], hero["y"])
+        rect = pygame.Rect(sx - reg[0], sy - reg[1], image.get_width(), image.get_height())
+        return rect.collidepoint(screen_pos)
+
+    def _update_mouse_hero(self):
+        """Classic drag: only moves while the button is held on this kid."""
+        hero = self.hero_mouse
+        if not hero or self.mname(hero["member"]) == "nothing":
+            return
+        name = self.mname(hero["member"])
+        stunned = (
+            name.startswith("R hit")
+            or name.startswith("R daze")
+            or hero.get("adventure_getup")
+        )
+        if stunned:
+            if self.charge_held_mouse:
+                self.charge_held_mouse = False
+                self.hide_aim()
+            return
+        if not self.charge_held_mouse:
+            return
+        wx, wy = self.screen_to_world(pygame.mouse.get_pos())
+        off = hero.get("off", (0, 0))
+        hero["x"] = max(40, min(ADV_WORLD_W - 40, wx - off[0]))
+        hero["y"] = max(40, min(ADV_WORLD_H - 40, wy - off[1]))
+        held = max(0, (self.ticks - self.charge_start_mouse) // 5)
+        hero["power"] = min(8, held)
+        self.set_member(hero, "R cock")
+        self.show_aim(hero, "R cock", f"power {hero['power']}")
+        self.sync_shadow(hero)
+
     def update_encounters(self):
-        if not self.hero:
+        heroes = self.adventure_heroes_alive()
+        if not heroes:
             return
         for enc in self.encounters:
             if enc["spawned"]:
-                # Drop dead refs.
                 enc["units"] = [
                     u for u in enc["units"] if self.mname(u["member"]) != "nothing"
                 ]
                 continue
-            dx = self.hero["x"] - enc["x"]
-            dy = self.hero["y"] - enc["y"]
-            if dx * dx + dy * dy > 220 * 220:
+            near = False
+            for h in heroes:
+                dx = h["x"] - enc["x"]
+                dy = h["y"] - enc["y"]
+                if dx * dx + dy * dy <= 220 * 220:
+                    near = True
+                    break
+            if not near:
                 continue
             enc["spawned"] = True
             for n in range(enc["count"]):
@@ -1738,8 +2469,8 @@ class Game:
         self.adv_won = won
         if won:
             self.sound("ugly")
-            if self.hero and self.mname(self.hero["member"]) != "nothing":
-                self.set_member(self.hero, "R rest")
+            for h in self.adventure_heroes_alive():
+                self.set_member(h, "R rest")
         else:
             self.sound("laugh")
             yea = self.mid("G yea")
@@ -1748,6 +2479,7 @@ class Game:
                     self.set_member_num(green, yea + random.randint(0, 2))
         self.flourish = ("adventure", self.ticks + TICK_HZ * 2)
         self.charge_held = False
+        self.charge_held_mouse = False
         self.hide_aim()
 
     def world_to_screen(self, x, y):
@@ -1808,17 +2540,30 @@ class Game:
             sx, sy = self.world_to_screen(sprite.get("x", 0), sprite.get("y", 0))
             self.screen.blit(image, (sx - reg[0], sy - reg[1]))
         self.screen.set_clip(None)
-        # Lives — red, bottom-left of the stage.
+        # Lives HUD inside the adventure view — light pad so red text stays readable.
         font = pygame.font.SysFont("sans", 28, bold=True)
-        label = font.render(f"Lives: {self.lives}", True, LIVES_RED)
-        self.screen.blit(label, (36, STAGE_H - 56))
+        if self.adv_coop:
+            label = font.render(
+                f"P1 (keys): {self.lives}   P2 (mouse): {self.lives_mouse}",
+                True,
+                LIVES_RED,
+            )
+        else:
+            label = font.render(f"Lives: {self.lives}", True, LIVES_RED)
+        hud_pos = (ADV_ORIGIN_X + 20, ADV_ORIGIN_Y + ADV_VIEW_H - 48)
+        pad = label.get_rect(topleft=hud_pos).inflate(18, 10)
+        pygame.draw.rect(self.screen, WHITE, pad, border_radius=6)
+        pygame.draw.rect(self.screen, (200, 210, 220), pad, width=1, border_radius=6)
+        self.screen.blit(label, label.get_rect(center=pad.center))
         if self.flourish and self.flourish[0] == "adventure":
             font2 = pygame.font.SysFont("sans", 22)
             text = "Clear!" if self.adv_won else "Out of lives"
             msg = font2.render(text, True, INK)
-            rect = msg.get_rect(center=(STAGE_W // 2, STAGE_H - 48))
-            pad = rect.inflate(20, 10)
-            pygame.draw.rect(self.screen, WHITE, pad, border_radius=6)
+            rect = msg.get_rect(
+                center=(STAGE_W // 2, ADV_ORIGIN_Y + ADV_VIEW_H - 48)
+            )
+            end_pad = rect.inflate(20, 10)
+            pygame.draw.rect(self.screen, WHITE, end_pad, border_radius=6)
             self.screen.blit(msg, rect)
 
 

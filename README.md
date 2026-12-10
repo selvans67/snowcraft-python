@@ -22,8 +22,9 @@ Snowcraft was a small Macromedia Director game: reds on the right, greens on the
 
 **Extras in this remake**
 
-- **Battle Demo** — huge AI vs AI brawl (spectate the chaos).
-- **Adventure** — solo trek as one tougher red kid (arrows + Space, no mouse). Walk the snow toward the upper-left, clear encounters, and face a yellow boss. This mode will grow over time.
+- **Battle** — huge AI vs AI brawl. Spectate, or join as **Red** / **Green** and click a kid to claim them (AI leaves that one alone). AI seeks living foes so the fight actually ends. In Battle and 1vs1 only, both sides take **3 hits** (classic stays 2 for red / 3 for green).
+- **1vs1** — two-player on one machine: **6 greens vs 6 reds**. Red uses the mouse (throws top-left). Green uses arrow keys + Space — move while charging, Page Up/Down to pick a kid (same cyan feet circle as classic red select; throws bottom-right). Wipe the other team to win.
+- **Adventure** — trek as a tougher red kid toward the upper-left, clear encounters, face a yellow boss. **1 Player** or **2 Players coop**: keyboard player aims with movement; mouse player click-drags their kid like classic (power bar while held, throw fixed upper-left). This mode will grow over time.
 - **`-c`** — jump straight to the last classic level.
 
 ## Run it
@@ -48,9 +49,13 @@ python snowcraft.py -c
 
 | Mode | Controls |
 |------|----------|
-| Classic / Green fight | Mouse — drag a kid, hold to charge, release to throw |
-| Adventure | Arrow keys (or WASD) to move · hold Space to charge · release to throw (aim = last move direction) |
-| Anywhere | Esc — back to menu (or quit from the menu) |
+| Classic (Red) | Mouse — drag a kid, hold to charge, release to throw (top-left) |
+| Classic (Green) | Mouse — same, throws bottom-right |
+| Battle (join) | Click a kid of your color to claim · Red: mouse drag · Green: arrows + Space (can move while charging) |
+| 1vs1 | **Red:** mouse drag (6 kids). **Green:** arrows + Space (move while charging) · Page Up/Down pick kid (cyan feet circle) · throws bottom-right |
+| Adventure 1P | Arrows move · Space charge/throw (aim = last move direction; power bar while held) |
+| Adventure 2P coop | **P1:** arrows + Space (aims). **P2:** click-drag kid like classic · power bar while held · release throws (fixed upper-left) |
+| Anywhere | Esc — back / submenu back / quit from main menu |
 
 ## Feedback & contributions
 

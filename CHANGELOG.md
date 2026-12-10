@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4
+
+- **Battle** (was “Battle Demo”): reds spawn lower; AI seeks foes. Join Red/Green and click a kid to claim them. Spectate option. Both sides take 3 hits.
+- **1vs1** (was “Battle”): 6v6 PvP — Red mouse, Green arrows + Space (move while charging), Page Up/Down pick kid with the classic cyan feet circle. Both sides take 3 hits.
+- Adventure submenu: 1P or 2P coop (keyboard aims; mouse click-drags like classic with power bar; throw fixed upper-left).
+
 ## 0.3
 
 - Adventure mode from the title screen: one red kid, arrows to move, Space to charge/throw (no mouse).
